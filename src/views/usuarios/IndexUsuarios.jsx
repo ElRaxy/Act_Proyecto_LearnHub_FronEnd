@@ -8,43 +8,69 @@ const Index = () => {
 
   const getUsuarios = async () => {
     const res = await sendRequest("GET", "/users")
-    if (res.success) setUsuarios(res.data)
+    if (res.success) {
+      setUsuarios(res.data)
+    } else {
+      console.error("Error al cargar usuarios:", res.message)
+    }
   }
 
-  // ESTA ES LA OPCIÓN DE ELIMINAR (No es una vista, es una función)
   const eliminar = async (id) => {
-    if(window.confirm("¿Deseas eliminar este usuario?")) {
-      const res = await sendRequest("DELETE", "/users/" + id)
-      if(res.success) getUsuarios() // Recargamos la lista
+    // 1. Verificación de seguridad de ID
+    if (!id || typeof id !== 'string' || id.length < 10) {
+        alert("ID de usuario no válido para el sistema");
+        return;
+    }
+
+    if (window.confirm("¿Estás seguro de eliminar este usuario?")) {
+      // 2. Limpieza extrema del ID
+      const cleanId = id.trim();
+      
+      // 3. Petición con manejo de error específico
+      // Nota: Algunos backends necesitan un objeto vacío {} como tercer parámetro en DELETE
+      const res = await sendRequest("DELETE", "/users/" + cleanId, {});
+      
+      if (res.success) {
+        alert("Usuario eliminado correctamente");
+        getUsuarios(); 
+      } else {
+        // Mostramos el mensaje exacto que devuelve el servidor
+        alert("El servidor rechazó la acción (400): " + (res.message || "Error de validación"));
+        console.log("Respuesta completa del error:", res);
+      }
     }
   }
 
   useEffect(() => { getUsuarios() }, [])
 
   return (
-    <div>
+    <div style={{ padding: '20px' }}>
       <h1>Listado de Usuarios</h1>
-      <table border="1px">
-        <thead>
+      <table border="1px" style={{ width: '100%', borderCollapse: 'collapse' }}>
+        <thead style={{ backgroundColor: '#f2f2f2' }}>
           <tr>
-            <th>ID</th>
-            <th>NOMBRE</th>
+            <th>DNI</th>
+            <th>NOMBRE COMPLETO</th>
             <th>EMAIL</th>
+            <th>PERFIL</th>
             <th>ACCIONES</th>
           </tr>
         </thead>
         <tbody>
           {usuarios.map((u) => (
             <tr key={u._id}>
-              <td>{u._id}</td>
-              <td>{u.firstName + " " + u.lastName}</td>
-              <td>{u.email}</td>
-              <td>
-                {/* Opción 1: Ver detalles (Vista) */}
-                <button onClick={() => navigate("/usuarios/" + u._id)}>Ver detalles</button>
-
-                {/* Opción 2: Eliminar (Acción) */}
-                <button onClick={() => eliminar(u._id)} style={{color: 'red'}}>Eliminar</button>
+              <td style={{ padding: '8px' }}>{u.dni}</td>
+              <td style={{ padding: '8px' }}>{u.firstName} {u.lastName}</td>
+              <td style={{ padding: '8px' }}>{u.email}</td>
+              <td style={{ padding: '8px' }}>{u.profile}</td>
+              <td style={{ padding: '8px' }}>
+                <button onClick={() => navigate("/usuarios/" + u._id)}>Ver</button>
+                <button 
+                  onClick={() => eliminar(u._id)} 
+                  style={{ color: 'red', marginLeft: '10px' }}
+                >
+                  Eliminar
+                </button>
               </td>
             </tr>
           ))}
@@ -53,4 +79,5 @@ const Index = () => {
     </div>
   )
 }
+
 export default Index
