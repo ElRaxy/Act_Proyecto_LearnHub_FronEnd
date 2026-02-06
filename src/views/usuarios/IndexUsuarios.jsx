@@ -29,6 +29,7 @@ const Index = () => {
           <tr>
             <th>ID</th>
             <th>NOMBRE</th>
+            <th>EMAIL</th>
             <th>ACCIONES</th>
           </tr>
         </thead>
@@ -36,7 +37,8 @@ const Index = () => {
           {usuarios.map((u) => (
             <tr key={u._id}>
               <td>{u._id}</td>
-              <td>{u.nombre}</td>
+              <td>{u.firstName + " " + u.lastName}</td>
+              <td>{u.email}</td>
               <td>
                 {/* Opción 1: Ver detalles (Vista) */}
                 <button onClick={() => navigate("/usuarios/" + u._id)}>Ver detalles</button>

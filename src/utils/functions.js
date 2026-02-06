@@ -13,10 +13,12 @@ export const sendRequest = async(method, urlEndpoint, params = null, redir = '')
     }
 
     try {
+        const token = localStorage.getItem("token")
         const response = await axios({
             method:method,
             url:urlEndpoint,
-            data:params
+            data:params,
+            headers: token ? { Authorization: `Bearer ${token}` } : {}
         })
 
         console.log(response.data)

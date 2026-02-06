@@ -13,12 +13,15 @@ const Login = () => {
         const res = await sendRequest(
             "POST",
             "/users/login",
-            { email, password } 
+            { email, password }
         )
 
         if(res.success){
+            if (res.data && res.data.token) {
+                localStorage.setItem("token", res.data.token)
+            }
             alert("¡Bienvenido!")
-            navigate("/usuarios") // Redirigimos al listado tras el éxito
+            navigate("/usuarios") // Redirigiremos al listado tras el éxito
         } else {
             alert("Error: " + res.message)
         }
@@ -27,17 +30,17 @@ const Login = () => {
     return (
         <div style={{ padding: '20px' }}>
             <h1>Login</h1>
-            <input 
+            <input
                 type="email" // Cambiado a tipo email para validación básica
-                placeholder="Email..." 
-                value={email} 
+                placeholder="Email..."
+                value={email}
                 onChange={(e) => setEmail(e.target.value)}
             />
             <br />
-            <input 
-                type="password" 
-                placeholder='Contraseña...' 
-                value={password} 
+            <input
+                type="password"
+                placeholder='Contraseña...'
+                value={password}
                 onChange={(e) => setPassword(e.target.value)}
             />
             <br />
