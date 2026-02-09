@@ -1,4 +1,4 @@
-import GenericFrom from '../../components/GenericFrom'
+import GenericFrom from '../../components/GenericFrom' // Verifica que esta ruta sea correcta
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { sendRequest } from '../../utils/function'
@@ -10,19 +10,18 @@ const NewCourses = () => {
     title: '',
     description: '',
     category: '',
+    startDate: '',
+    endDate: '',
+    location: '',
   })
 
   const fields = [
-    { key: 'title', label: 'Titulo', type: 'text' },
-    { key: 'description', label: 'Descripcion', type: 'text' },
-    {
-      key: 'category',
-      label: 'Categoria',
-      type: 'select',
-      option: categorias,
-      optionValue: '_id',
-      optionLabel: 'title',
-    },
+    { key: 'title', label: 'Título', type: 'text' },
+    { key: 'description', label: 'Descripción', type: 'textarea' }, 
+    { key: 'category', label: 'Categoría', type: 'text' },
+    { key: 'startDate', label: 'Fecha de inicio', type: 'date' },
+    { key: 'endDate', label: 'Fecha de fin', type: 'date' },
+    { key: 'location', label: 'Ubicación', type: 'text' },
   ]
 
   const handleChange = (field, value) => {
@@ -31,24 +30,24 @@ const NewCourses = () => {
 
   const handleSave = async () => {
     const res = await sendRequest('POST', '/courses', data)
-    if (res.succes) {
+    if (res.success || res.status === 201 || res.status === 200) { 
       alert('Curso creado correctamente')
       navigate(`/courses`)
     } else {
-      alert('Error' + res.status + '' + (res.data?.message || res.message))
+      alert('Error: ' + (res.data?.message || res.message))
     }
   }
 
   return (
-    <div>
-      <h1>Nuevo curso</h1>
+    <div className="wrap">
+      <h1>Crear Curso</h1>
       <GenericFrom
         fields={fields}
         data={data}
         onChange={handleChange}
         onBack={() => navigate(`/courses`)}
         onSave={handleSave}
-        isEditing={isEditing}
+        isEditing={true} 
       />
     </div>
   )
