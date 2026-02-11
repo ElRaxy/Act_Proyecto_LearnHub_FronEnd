@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { sendRequest } from "../../utils/functions"
-import { useNavigate } from "react-router-dom"
+import { useNavigate, Link } from "react-router-dom"
 
 const Login = () => {
     const [email, setEmail] = useState("")
@@ -17,7 +17,7 @@ const Login = () => {
             localStorage.setItem("userId", user._id)
 
             alert("¡Bienvenido!")
-            navigate("/usuarios")
+            navigate("/panel") // Redirigiremos al panel tras el éxito
         } else {
             alert("Error: " + res.message)
         }
@@ -31,6 +31,9 @@ const Login = () => {
             <input type="password" placeholder='Contraseña...' value={password} onChange={(e) => setPassword(e.target.value)} />
             <br />
             <button onClick={handleLogin}>Entrar</button>
+            <div style={{ marginTop: '12px' }}>
+                <Link to="/register">¿No tienes cuenta? Regístrate</Link>
+            </div>
         </div>
     )
 }
