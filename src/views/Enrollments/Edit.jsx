@@ -1,108 +1,99 @@
 import React, { useEffect, useState } from 'react'
-import GenericForm from '../../components/GenericForm'
+import GenericFrom from '../../components/GenericFrom'
 import { useNavigate, useParams } from 'react-router-dom'
 import { sendRequest } from '../../utils/functions'
 
-// Editar una matricula
-const Edit = () => {
-    const navigate = useNavigate()
-    const { id } = useParams()
+const EditEnrollment = () => {
+  const navigate = useNavigate()
+  const { id } = useParams()
 
-    const [data, setData] = useState({
-        course: "",
-        user: "",
-        enrollmentsDate: "",
-        status: "pendiente",
-        notes: ""
-    })
+  const [data, setData] = useState({
+    userId: '',
+    courseId: '',
+    enrollmentsDate: '',
+    status: '',
+    notes: ''
+  })
 
-    const fields = [
-        { name: "course", label: "Curso" },
-        { name: "user", label: "Usuario" },
-        { name: "enrollmentsDate", label: "Fecha de matrícula", type: "date" },
-        { name: "status", label: "Estado", type: "select", options: [
-            { value: "pendiente", label: "Pendiente" },
-            { value: "aprobado", label: "Aprobado" },
-            { value: "rechazado", label: "Rechazado" }
-        ]},
-        { name: "notes", label: "Notas", type: "textarea" }
-    ]
+  const fields = [
+    { key: 'userId', label: 'ID Usuario', type: 'text' },
+    { key: 'courseId', label: 'ID Curso', type: 'text' },
+    { key: 'enrollmentsDate', label: 'Fecha de Matrícula', type: 'date' },
+    { key: 'status', label: 'Estado', type: 'select', options: [
+        { value: 'pendiente', label: 'Pendiente' },
+        { value: 'aprobado', label: 'Aprobado' },
+        { value: 'rechazado', label: 'Rechazado' }
+      ], optionValue: 'value', optionLabel: 'label' 
+    },
+    { key: 'notes', label: 'Notas', type: 'textarea' }
+  ]
 
-    useEffect(() => {
-        const fetchData = async () => {
-            const res = await sendRequest("GET", `/enrollments/${id}`)
-            if (res.success) {
-                setData({
-                    course: res.data.course,
-                    user: res.data.user,
-                    enrollmentsDate: res.data.enrollmentsDate ? res.data.enrollmentsDate.split('T')[0] : "",
-                    status: res.data.status || "pendiente",
-                    notes: res.data.notes || ""
-                })
-            } else {
-                alert("No se pudo cargar la matrícula")
-                navigate("/enrollments")
-            }
-        }
-        fetchData()
-    }, [id, navigate])
+  const getEnrollment = async () => {
+    const res = await sendRequest('GET', `/enrollments/${id}`)
+    
+    // 1. Verificamos 'success' (como sale en tu consola)
+    if (res.success || res.succes) {
+      
+      // 2. SOLUCIÓN CLAVE: Si res.data es un Array, tomamos la posición [0]
+      const d = Array.isArray(res.data) ? res.data[0] : res.data
 
-    const handleChange = (field, value) => {
-        setData(prev => ({
-            ...prev,
-            [field]: value
-        }))
+      if (d) {
+        setData({
+          userId: d.userId?._id || d.userId || '',
+          courseId: d.courseId?._id || d.courseId || '',
+          enrollmentsDate: d.enrollmentsDate ? d.enrollmentsDate.split('T')[0] : '',
+          status: d.status || '',
+          notes: d.notes || ''
+        })
+      } else {
+        alert('La matrícula no contiene datos válidos')
+        navigate('/enrollments')
+      }
+    } else {
+      alert('No se pudo encontrar la matrícula: ' + (res.message || 'Error 404'))
+      navigate('/enrollments')
+    }
+  }
+
+  useEffect(() => {
+    getEnrollment()
+  }, [id])
+
+  const handleChange = (key, value) => {
+    setData({ ...data, [key]: value })
+  }
+
+  const handleSave = async () => {
+    // 3. Enviamos solo los IDs al backend para evitar errores de validación
+    const dataToSend = {
+        ...data,
+        userId: data.userId?._id || data.userId,
+        courseId: data.courseId?._id || data.courseId
     }
 
-    const handleSave = async () => {
-        const res = await sendRequest("PUT", `/enrollments/${id}`, data)
-        if (res.success) {
-            navigate("/enrollments")
-        } else {
-            alert(res.message)
-        }
+    const res = await sendRequest('PUT', `/enrollments/${id}`, dataToSend)
+    
+    if (res.success || res.succes) {
+      alert('Matrícula actualizada')
+      navigate('/enrollments')
+    } else {
+      alert('Error al guardar: ' + res.message)
     }
+  }
 
-    //Eliminar matrícula (es una opción, no una vista)
-
-    const handleDelete = async () => {
-        if (window.confirm("¿Seguro que quieres eliminar esta matrícula?")) {
-            const res = await sendRequest("DELETE", `/enrollments/${id}`)
-            if (res.success) {
-                navigate("/enrollments")
-            } else {
-                alert(res.message)
-            }
-        }
-    }
-
-    return (
-        <div>
-            <h1>Editar Matrícula</h1>
-            <GenericForm
-                fields={fields}
-                data={data}
-                onChange={handleChange}
-                onBack={() => navigate("/enrollments")}
-                onSave={handleSave}
-                isEditing={true}
-            />
-            <button onClick={handleDelete}>Eliminar Matrícula</button>
-        </div>
-    )
-
-    
-
-    
-
-
-
-    
-
-    
-
+  return (
+    <div style={{ padding: '20px' }}>
+      <h1>Editar Matrícula</h1>
+      <GenericFrom
+        fields={fields}
+        data={data}
+        onChange={handleChange}
+        onBack={() => navigate('/enrollments')}
+        onSave={handleSave}
+        isEditing={true}
+      />
+    </div>
+  )
 }
 
-
-
-export default Edit
+export default EditEnrollment
