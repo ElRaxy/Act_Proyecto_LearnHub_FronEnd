@@ -93,12 +93,16 @@ const NewEnrollment = () => {
 
   if (!canManage) return null
 
-  if (loading) return <div>Cargando datos...</div>
+  if (loading) return <div className="app-page">Cargando datos...</div>
 
   return (
-    <div style={{ padding: '20px' }}>
-      <h1>Crear Matrícula</h1>
-      <button onClick={() => navigate('/enrollments')}>Volver al listado</button>
+    <div className="app-page">
+      <h1 className="app-title">Crear Matrícula</h1>
+      <div className="app-actions">
+        <button className="btn btn-ghost" onClick={() => navigate('/enrollments')}>
+          Volver al listado
+        </button>
+      </div>
       <GenericFrom
         fields={fields}
         data={data}

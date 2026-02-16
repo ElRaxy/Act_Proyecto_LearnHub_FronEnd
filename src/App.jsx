@@ -1,5 +1,6 @@
 import React from 'react'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import TopNav from './components/TopNav'
 
 //. Panel para elegir entre vistas
 import Panel from './views/Panel'
@@ -23,6 +24,7 @@ import ShowEnrollment from './views/enrollments/Show'
 function App() {
   return (
     <BrowserRouter>
+      <TopNav />
       <Routes>
         {/* Redireccion al login */}
         <Route path="/" element={<Navigate to="/login" replace />} />

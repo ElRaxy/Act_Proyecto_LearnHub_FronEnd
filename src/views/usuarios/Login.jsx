@@ -15,6 +15,13 @@ const Login = () => {
       const user = res.data.user || res.data
       localStorage.setItem('profile', user.profile)
       localStorage.setItem('userId', user._id)
+      localStorage.setItem(
+        'userName',
+        `${user.firstName || ''} ${user.lastName || ''}`.trim() ||
+          user.email ||
+          user.profile ||
+          'Usuario'
+      )
 
       alert('¡Bienvenido!')
       navigate('/panel') // Redirigiremos al panel tras el éxito
@@ -24,25 +31,40 @@ const Login = () => {
   }
 
   return (
-    <div style={{ padding: '20px' }}>
-      <h1>Login</h1>
-      <input
-        type="email"
-        placeholder="Email..."
-        value={email}
-        onChange={e => setEmail(e.target.value)}
-      />
-      <br />
-      <input
-        type="password"
-        placeholder="Contraseña..."
-        value={password}
-        onChange={e => setPassword(e.target.value)}
-      />
-      <br />
-      <button onClick={handleLogin}>Entrar</button>
-      <div style={{ marginTop: '12px' }}>
-        <Link to="/register">¿No tienes cuenta? Regístrate</Link>
+    <div className="auth-wrap">
+      <div className="auth-card">
+        <h1 className="app-title">Acceso a LearnHub</h1>
+        <p className="app-subtitle">Inicia sesión para acceder al panel.</p>
+        <div className="form-grid">
+          <div className="form-row">
+            <label className="field-label">Email</label>
+            <input
+              className="input"
+              type="email"
+              placeholder="Email..."
+              value={email}
+              onChange={e => setEmail(e.target.value)}
+            />
+          </div>
+          <div className="form-row">
+            <label className="field-label">Contraseña</label>
+            <input
+              className="input"
+              type="password"
+              placeholder="Contraseña..."
+              value={password}
+              onChange={e => setPassword(e.target.value)}
+            />
+          </div>
+        </div>
+        <div className="auth-actions">
+          <button className="btn btn-primary" onClick={handleLogin}>
+            Entrar
+          </button>
+        </div>
+        <div className="auth-link">
+          <Link to="/register">¿No tienes cuenta? Regístrate</Link>
+        </div>
       </div>
     </div>
   )

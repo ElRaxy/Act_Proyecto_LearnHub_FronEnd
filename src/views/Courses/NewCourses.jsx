@@ -42,17 +42,19 @@ const NewCourses = () => {
 
   if (!canManageCourses(role)) {
     return (
-      <div className="wrap">
-        <h1>Crear Curso</h1>
-        <p>No tienes permisos para crear cursos.</p>
-        <button onClick={() => navigate('/courses')}>Volver</button>
+      <div className="app-page">
+        <h1 className="app-title">Crear Curso</h1>
+        <p className="app-subtitle">No tienes permisos para crear cursos.</p>
+        <button className="btn btn-ghost" onClick={() => navigate('/courses')}>
+          Volver
+        </button>
       </div>
     )
   }
 
   return (
-    <div className="wrap">
-      <h1>Crear Curso</h1>
+    <div className="app-page">
+      <h1 className="app-title">Crear Curso</h1>
       <GenericFrom
         fields={fields}
         data={data}

@@ -38,49 +38,51 @@ const Index = () => {
   if (!canViewList) return null
 
   return (
-    <div style={{ padding: '30px', fontFamily: 'Arial, sans-serif' }}>
-      <h1>Gestión de Usuarios</h1>
-      <button onClick={() => navigate('/panel')}>Volver al panel</button>
-      <table border="1" style={{ width: '100%', borderCollapse: 'collapse' }}>
-        <thead>
-          <tr style={{ background: '#343a40', color: 'white' }}>
-            <th>DNI</th>
-            <th>Nombre</th>
-            <th>Perfil</th>
-            <th>Acciones</th>
-          </tr>
-        </thead>
-        <tbody>
+    <div className="app-page">
+      <h1 className="app-title">Gestión de Usuarios</h1>
+      <div className="app-actions">
+        <button className="btn btn-ghost" onClick={() => navigate('/panel')}>
+          Volver al panel
+        </button>
+      </div>
+      {usuarios.length === 0 ? (
+        <div className="empty-state">No hay usuarios para mostrar.</div>
+      ) : (
+        <div className="entity-grid">
           {usuarios.map(u => {
             const puedeEditar = canEditUser(role)
+            const id = u._id || u.id
 
             return (
-              <tr key={u._id || u.id} style={{ textAlign: 'center' }}>
-                <td>{u.dni}</td>
-                <td>
+              <article className="entity-card" key={id}>
+                <h2 className="entity-title">
                   {u.firstName} {u.lastName}
-                </td>
-                <td>{u.profile}</td>
-                <td>
+                </h2>
+                <p className="entity-meta">DNI: {u.dni}</p>
+                <p className="entity-meta">Perfil: {u.profile}</p>
+                <p className="entity-meta">{u.email || 'Sin email'}</p>
+                <div className="entity-id">{id}</div>
+                <div className="entity-actions">
                   <button
-                    onClick={() => navigate('/usuarios/' + (u._id || u.id))}
+                    className="btn"
+                    onClick={() => navigate('/usuarios/' + id)}
                   >
                     {puedeEditar ? 'Ver / Editar' : 'Ver'}
                   </button>
                   {canDelete && (
                     <button
-                      onClick={() => eliminar(u._id || u.id)}
-                      style={{ color: 'red', marginLeft: '5px' }}
+                      className="btn btn-danger"
+                      onClick={() => eliminar(id)}
                     >
                       Borrar
                     </button>
                   )}
-                </td>
-              </tr>
+                </div>
+              </article>
             )
           })}
-        </tbody>
-      </table>
+        </div>
+      )}
     </div>
   )
 }

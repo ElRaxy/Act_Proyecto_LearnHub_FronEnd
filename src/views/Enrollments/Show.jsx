@@ -146,22 +146,30 @@ const ShowEnrollment = () => {
     alert(res.data?.message || res.message || 'No se pudo eliminar')
   }
 
-  if (loading) return <div>Cargando matrícula...</div>
-  if (error) return <div style={{ color: 'red' }}>{error}</div>
-  if (!enrollment) return <div>No se encontró la matrícula.</div>
+  if (loading) return <div className="app-page">Cargando matrícula...</div>
+  if (error) return <div className="app-page error-text">{error}</div>
+  if (!enrollment) return <div className="app-page">No se encontró la matrícula.</div>
 
   return (
-    <div style={{ padding: '20px' }}>
-      <h1>Detalle de Matrícula</h1>
-      <div style={{ marginBottom: '15px', display: 'flex', gap: '10px' }}>
-        <button onClick={() => navigate('/panel')}>Volver al panel</button>
-        <button onClick={() => navigate('/enrollments')}>
+    <div className="app-page">
+      <h1 className="app-title">Detalle de Matrícula</h1>
+      <div className="app-actions">
+        <button className="btn btn-ghost" onClick={() => navigate('/panel')}>
+          Volver al panel
+        </button>
+        <button className="btn btn-ghost" onClick={() => navigate('/enrollments')}>
           Volver al listado
         </button>
         {!isEditing && canEdit && (
-          <button onClick={() => setIsEditing(true)}>Editar</button>
+          <button className="btn btn-primary" onClick={() => setIsEditing(true)}>
+            Editar
+          </button>
         )}
-        {canDelete && <button onClick={handleDelete}>Eliminar</button>}
+        {canDelete && (
+          <button className="btn btn-danger" onClick={handleDelete}>
+            Eliminar
+          </button>
+        )}
       </div>
       {isEditing ? (
         <GenericFrom
@@ -173,7 +181,8 @@ const ShowEnrollment = () => {
           isEditing={true}
         />
       ) : (
-        <table style={{ marginTop: '20px' }}>
+        <div className="table-shell">
+        <table className="table">
           <tbody>
             <tr>
               <td><b>ID:</b></td>
@@ -217,6 +226,7 @@ const ShowEnrollment = () => {
             </tr>
           </tbody>
         </table>
+        </div>
       )}
     </div>
   )

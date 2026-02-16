@@ -6,7 +6,7 @@
   color: #ffffff;
   position: relative;
   overflow: hidden;
-  font-family: "Trebuchet MS", "Segoe UI", Tahoma, sans-serif;
+  font-family: 'Trebuchet MS', 'Segoe UI', Tahoma, sans-serif;
 }
 
 .panel-bg {
@@ -19,9 +19,15 @@
 }
 
 @keyframes panelGradientMove {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
 .panel-wrap {

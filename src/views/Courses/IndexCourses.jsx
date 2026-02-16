@@ -47,50 +47,53 @@ const IndexCourses = () => {
   }
 
   return (
-    <div style={{ padding: '20px' }}>
-      <h1>Listado de Cursos</h1>
-      <div style={{ display: 'flex', gap: '10px', marginBottom: '16px' }}>
-        <button onClick={() => navigate('/panel')}>Volver al panel</button>
+    <div className="app-page">
+      <h1 className="app-title">Listado de Cursos</h1>
+      <div className="app-actions">
+        <button className="btn btn-ghost" onClick={() => navigate('/panel')}>
+          Volver al panel
+        </button>
         {canCreateOrEdit && (
-          <button onClick={() => navigate('/courses/new')}>Nuevo Curso</button>
+          <button
+            className="btn btn-primary"
+            onClick={() => navigate('/courses/new')}
+          >
+            Nuevo Curso
+          </button>
         )}
       </div>
 
-      <table
-        border="1"
-        style={{ width: '100%', textAlign: 'left', borderCollapse: 'collapse' }}
-      >
-        <thead>
-          <tr style={{ background: '#f2f2f2' }}>
-            <th>ID</th>
-            <th>Titulo del curso</th>
-            <th>Descripcion del curso</th>
-            <th>Acciones</th>
-          </tr>
-        </thead>
-        <tbody>
+      {courses.length === 0 ? (
+        <div className="empty-state">No hay cursos disponibles.</div>
+      ) : (
+        <div className="entity-grid">
           {courses.map(m => (
-            <tr key={m._id}>
-              <td>{m._id}</td>
-              <td>{m.title}</td>
-              <td>{m.description}</td>
-              <td>
+            <article className="entity-card" key={m._id}>
+              <h2 className="entity-title">{m.title}</h2>
+              <p className="entity-meta">{m.description}</p>
+              <p className="entity-meta">
+                {m.category ? `Categoría: ${m.category}` : 'Sin categoría'}
+              </p>
+              <div className="entity-id">{m._id}</div>
+              <div className="entity-actions">
                 <Link to={`/courses/${m._id}`}>
-                  <button>{canCreateOrEdit ? 'Ver / Editar' : 'Ver'}</button>
+                  <button className="btn">
+                    {canCreateOrEdit ? 'Ver / Editar' : 'Ver'}
+                  </button>
                 </Link>
                 {canDelete && (
                   <button
+                    className="btn btn-danger"
                     onClick={() => handleDelete(m._id)}
-                    style={{ color: 'red', marginLeft: '5px' }}
                   >
                     Borrar
                   </button>
                 )}
-              </td>
-            </tr>
+              </div>
+            </article>
           ))}
-        </tbody>
-      </table>
+        </div>
+      )}
     </div>
   )
 }

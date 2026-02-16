@@ -82,8 +82,8 @@ const EditEnrollment = () => {
   }
 
   return (
-    <div style={{ padding: '20px' }}>
-      <h1>Editar Matrícula</h1>
+    <div className="app-page">
+      <h1 className="app-title">Editar Matrícula</h1>
       <GenericFrom
         fields={fields}
         data={data}

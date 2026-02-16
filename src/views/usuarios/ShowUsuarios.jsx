@@ -57,34 +57,26 @@ const ShowUsuario = () => {
   }
 
   return (
-    <div style={{ padding: '30px', fontFamily: 'Arial, sans-serif' }}>
-      <h1>Información del Perfil</h1>
+    <div className="app-page">
+      <h1 className="app-title">Información del Perfil</h1>
       <hr />
-      <div style={{ display: 'flex', gap: '10px', marginBottom: '16px' }}>
-        <button onClick={() => navigate('/panel')}>Volver al panel</button>
-        <button onClick={() => navigate('/usuarios')}>Volver al listado</button>
+      <div className="app-actions">
+        <button className="btn btn-ghost" onClick={() => navigate('/panel')}>
+          Volver al panel
+        </button>
+        <button className="btn btn-ghost" onClick={() => navigate('/usuarios')}>
+          Volver al listado
+        </button>
       </div>
       
       {/* Botón visible para perfiles con permiso de edición */}
       {!isEditing && canEdit && (
-        <button 
-          onClick={() => setIsEditing(true)} 
-          style={{ 
-            marginBottom: '20px', 
-            padding: '10px 25px', 
-            backgroundColor: '#007bff', 
-            color: 'white', 
-            border: 'none', 
-            borderRadius: '4px', 
-            cursor: 'pointer',
-            fontWeight: 'bold'
-          }}
-        >
+        <button className="btn btn-primary" onClick={() => setIsEditing(true)}>
           Activar Edición
         </button>
       )}
 
-      <div style={{ background: '#f9f9f9', padding: '20px', borderRadius: '8px', border: '1px solid #ddd' }}>
+      <div>
         <GenericFrom 
           data={userData}
           fields={fields}

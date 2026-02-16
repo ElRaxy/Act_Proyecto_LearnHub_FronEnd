@@ -101,23 +101,28 @@ const ShowShow = () => {
   }, [id, canRead])
 
   return (
-    <div>
-      <h1>Detalles del curso</h1>
-      <h5>ID: {id}</h5>
+    <div className="app-page">
+      <h1 className="app-title">Detalles del curso</h1>
+      <p className="app-subtitle">ID: {id}</p>
 
-      <div style={{ marginBottom: '15px', display: 'flex', gap: '10px' }}>
-        <button onClick={() => navigate('/panel')}>Volver al panel</button>
-        <button onClick={() => navigate('/courses')}>Volver al listado</button>
+      <div className="app-actions">
+        <button className="btn btn-ghost" onClick={() => navigate('/panel')}>
+          Volver al panel
+        </button>
+        <button className="btn btn-ghost" onClick={() => navigate('/courses')}>
+          Volver al listado
+        </button>
         {canEdit && !isEditing ? (
-          <button onClick={() => setIsEditing(true)}>Editar</button>
+          <button className="btn btn-primary" onClick={() => setIsEditing(true)}>
+            Editar
+          </button>
         ) : canEdit ? (
-          <button onClick={() => setIsEditing(false)}>Cancelar Edición</button>
+          <button className="btn" onClick={() => setIsEditing(false)}>
+            Cancelar Edición
+          </button>
         ) : null}
         {canDelete && (
-          <button
-            onClick={handleDelete}
-            style={{ backgroundColor: 'red', color: 'white' }}
-          >
+          <button className="btn btn-danger" onClick={handleDelete}>
             Eliminar
           </button>
         )}

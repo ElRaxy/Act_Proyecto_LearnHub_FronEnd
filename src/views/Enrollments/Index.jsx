@@ -44,55 +44,59 @@ const IndexEnrollments = () => {
   }
 
   return (
-    <div style={{ padding: '20px' }}>
-      <h1>Listado de Matrículas</h1>
-      <div style={{ display: 'flex', gap: '10px', marginBottom: '16px' }}>
-        <button onClick={() => navigate('/panel')}>Volver al panel</button>
+    <div className="app-page">
+      <h1 className="app-title">Listado de Matrículas</h1>
+      <div className="app-actions">
+        <button className="btn btn-ghost" onClick={() => navigate('/panel')}>
+          Volver al panel
+        </button>
         {canCreate && (
-          <button onClick={() => navigate('/enrollments/new')}>
+          <button
+            className="btn btn-primary"
+            onClick={() => navigate('/enrollments/new')}
+          >
             Nueva Matrícula
           </button>
         )}
       </div>
-      
-      <table
-        border="1"
-        style={{ width: '100%', textAlign: 'left', borderCollapse: 'collapse', marginTop: '20px' }}
-      >
-        <thead>
-          <tr style={{ background: '#f2f2f2' }}>
-            <th>Estudiante (User)</th>
-            <th>Curso (Course)</th>
-            <th>Acciones</th>
-          </tr>
-        </thead>
-        <tbody>
-          {enrollments.map(e => (
-            <tr key={e._id}>
-              <td>
-                {e.userId ? `${e.userId.firstName} ${e.userId.lastName}` : 'N/A'}
-              </td>
-              <td>
-                {e.courseId ? e.courseId.title : 'N/A'}
-              </td> 
 
-              <td>
-                <button onClick={() => navigate(`/enrollments/${e._id}`)}>
+      {enrollments.length === 0 ? (
+        <div className="empty-state">No hay matrículas registradas.</div>
+      ) : (
+        <div className="entity-grid">
+          {enrollments.map(e => (
+            <article className="entity-card" key={e._id}>
+              <h2 className="entity-title">
+                {e.courseId ? e.courseId.title : 'Curso no disponible'}
+              </h2>
+              <p className="entity-meta">
+                Alumno:{' '}
+                {e.userId
+                  ? `${e.userId.firstName} ${e.userId.lastName}`
+                  : 'N/A'}
+              </p>
+              <p className="entity-meta">Estado: {e.status || 'N/A'}</p>
+              <div className="entity-id">{e._id}</div>
+              <div className="entity-actions">
+                <button
+                  className="btn"
+                  onClick={() => navigate(`/enrollments/${e._id}`)}
+                >
                   Detalles
                 </button>
                 {canDelete && (
                   <button
+                    className="btn btn-danger"
                     onClick={() => handleDelete(e._id)}
-                    style={{ color: 'red', marginLeft: '5px' }}
                   >
                     Borrar
                   </button>
                 )}
-              </td>
-            </tr>
+              </div>
+            </article>
           ))}
-        </tbody>
-      </table>
+        </div>
+      )}
     </div>
   )
 }

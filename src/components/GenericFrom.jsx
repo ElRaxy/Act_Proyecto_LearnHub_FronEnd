@@ -7,25 +7,26 @@ const GenericFrom = ({ data, fields, onChange, onBack, onSave, isEditing }) => {
   }
 
   return (
-    <div>
-      <form onSubmit={handleSubmit}>
+    <div className="form-shell">
+      <form onSubmit={handleSubmit} className="form-grid">
         {fields.map(field => {
-          const { key, label, type } = field
+          const { key, label, type, disabled } = field
+          const lockField = !isEditing || disabled
 
           return (
-            <div key={key}>
-              <label>{label}</label>
-              <br />
+            <div key={key} className="form-row">
+              <label className="field-label">{label}</label>
 
               {type === 'select' ? (
                 <select
+                  className="select"
                   value={
                     data[key] && typeof data[key] === 'object'
                       ? data[key]._id || data[key].id
                       : data[key] || ''
                   }
                   onChange={e => onChange(key, e.target.value)}
-                  disabled={!isEditing}
+                  disabled={lockField}
                   required
                 >
                   <option value="">Selecciona una opción</option>
@@ -41,33 +42,36 @@ const GenericFrom = ({ data, fields, onChange, onBack, onSave, isEditing }) => {
                 </select>
               ) : type === 'textarea' ? (
                 <textarea
+                  className="textarea"
                   value={data[key] || ''}
                   onChange={e => onChange(key, e.target.value)}
                   required
-                  readOnly={!isEditing}
+                  readOnly={lockField}
                 />
               ) : (
                 <input
+                  className="input"
                   type={type || 'text'}
                   value={data[key] || ''}
                   onChange={e => onChange(key, e.target.value)}
                   required
-                  readOnly={!isEditing}
+                  readOnly={lockField}
                 />
               )}
-              <br />
-              <br />
             </div>
           )
         })}
-
-        {isEditing && <button type="submit">Guardar Cambios</button>}
+        <div className="app-actions">
+          {isEditing && (
+            <button className="btn btn-primary" type="submit">
+              Guardar Cambios
+            </button>
+          )}
+          <button className="btn btn-ghost" type="button" onClick={onBack}>
+            Volver
+          </button>
+        </div>
       </form>
-
-      <hr />
-      <button type="button" onClick={onBack}>
-        Volver
-      </button>
     </div>
   )
 }
