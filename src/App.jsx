@@ -1,34 +1,51 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React from 'react'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import TopNav from './components/TopNav'
+
+//. Panel para elegir entre vistas
+import Panel from './views/Panel'
+
+//Login y Registro
+import Login from './views/usuarios/Login'
+import Register from './views/usuarios/Register'
+
+//Users
+import UsuariosIndex from './views/usuarios/IndexUsuarios'
+import UsuariosShow from './views/usuarios/ShowUsuarios'
+//Courses
+import IndexCourses from './views/Courses/IndexCourses'
+import NewCourses from './views/Courses/NewCourses'
+import ShowCourses from './views/Courses/ShowCourses'
+//Enrollments
+import IndexEnrollments from './views/enrollments/Index'
+import NewEnrollment from './views/enrollments/New'
+import ShowEnrollment from './views/enrollments/Show'
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <BrowserRouter>
+      <TopNav />
+      <Routes>
+        {/* Redireccion al login */}
+        <Route path="/" element={<Navigate to="/courses" replace />} />
+        {/* Login y Registro */}
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        {/* Panel */}
+        <Route path="/panel" element={<Panel />} />
+        {/* Usuarios */}
+        <Route path="/usuarios" element={<UsuariosIndex />} />
+        <Route path="/usuarios/:id" element={<UsuariosShow />} />
+        {/* Courses */}
+        <Route path="/courses" element={<IndexCourses />} />
+        <Route path="/courses/new" element={<NewCourses />} />
+        <Route path="/courses/:id" element={<ShowCourses />} />
+        {/* Enrollments */}
+        <Route path="/enrollments" element={<IndexEnrollments />} />
+        <Route path="/enrollments/new" element={<NewEnrollment />} />
+        <Route path="/enrollments/:id" element={<ShowEnrollment />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
 
