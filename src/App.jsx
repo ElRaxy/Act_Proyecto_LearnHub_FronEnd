@@ -16,15 +16,15 @@ import IndexCourses from './views/Courses/IndexCourses'
 import NewCourses from './views/Courses/NewCourses'
 import ShowCourses from './views/Courses/ShowCourses'
 //Enrollments
-import IndexEnrollments from './views/Enrollments/Index'
-import NewEnrollment from './views/Enrollments/New'
-import ShowEnrollment from './views/Enrollments/Show'
+import IndexEnrollments from './views/enrollments/Index'
+import NewEnrollment from './views/enrollments/New'
+import ShowEnrollment from './views/enrollments/Show'
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* Redireccion allogin */}
+        {/* Redireccion al login */}
         <Route path="/" element={<Navigate to="/login" replace />} />
         {/* Login y Registro */}
         <Route path="/login" element={<Login />} />
@@ -38,7 +38,7 @@ function App() {
         <Route path="/courses" element={<IndexCourses />} />
         <Route path="/courses/new" element={<NewCourses />} />
         <Route path="/courses/:id" element={<ShowCourses />} />
-
+        {/* Enrollments */}
         <Route path="/enrollments" element={<IndexEnrollments />} />
         <Route path="/enrollments/new" element={<NewEnrollment />} />
         <Route path="/enrollments/:id" element={<ShowEnrollment />} />

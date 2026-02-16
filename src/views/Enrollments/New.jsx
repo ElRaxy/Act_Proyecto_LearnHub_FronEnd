@@ -2,9 +2,12 @@ import React, { useState, useEffect } from 'react'
 import GenericFrom from '../../components/GenericFrom'
 import { useNavigate } from 'react-router-dom'
 import { sendRequest } from '../../utils/functions'
+import { canManageEnrollments, getRole } from '../../utils/auth'
 
 const NewEnrollment = () => {
   const navigate = useNavigate()
+  const role = getRole()
+  const canManage = canManageEnrollments(role)
   const [users, setUsers] = useState([])
   const [courses, setCourses] = useState([])
   const [loading, setLoading] = useState(true)
@@ -17,8 +20,11 @@ const NewEnrollment = () => {
     notes: ''
   })
 
-  // Cargar usuarios y cursos al montar
   useEffect(() => {
+    if (!canManage) {
+      navigate('/enrollments')
+      return
+    }
     const fetchData = async () => {
       setLoading(true)
       const usersRes = await sendRequest('GET', '/users')
@@ -28,9 +34,8 @@ const NewEnrollment = () => {
       setLoading(false)
     }
     fetchData()
-  }, [])
+  }, [canManage])
 
-  // Campos del formulario con selects para usuarios y cursos
   const fields = [
     {
       key: 'userId',
@@ -70,7 +75,6 @@ const NewEnrollment = () => {
     { key: 'notes', label: 'Notas', type: 'textarea' }
   ]
 
-  // Manejar cambios en el formulario
   const handleChange = (key, value) => {
     setData(prev => ({
       ...prev,
@@ -78,19 +82,8 @@ const NewEnrollment = () => {
     }))
   }
 
-  // Guardar matrícula
   const handleSave = async () => {
-    // Enviar solo los IDs y campos requeridos
-    const dataToSend = {
-      userId: data.userId,
-      courseId: data.courseId,
-      enrollmentsDate: data.enrollmentsDate,
-      status: data.status,
-      notes: data.notes
-    }
-
-    // POST a /enrollments
-    const res = await sendRequest('POST', '/enrollments', dataToSend)
+    const res = await sendRequest('POST', '/enrollments', data)
     if (res.success) {
       navigate('/enrollments')
     } else {
@@ -98,11 +91,14 @@ const NewEnrollment = () => {
     }
   }
 
+  if (!canManage) return null
+
   if (loading) return <div>Cargando datos...</div>
 
   return (
     <div style={{ padding: '20px' }}>
       <h1>Crear Matrícula</h1>
+      <button onClick={() => navigate('/enrollments')}>Volver al listado</button>
       <GenericFrom
         fields={fields}
         data={data}

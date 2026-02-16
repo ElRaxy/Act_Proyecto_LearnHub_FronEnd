@@ -1,14 +1,21 @@
 import React, { useState, useEffect } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { sendRequest } from '../../utils/function'
+import { sendRequest } from '../../utils/functions'
 import GenericFrom from '../../components/GenericFrom'
+import {
+  canDeleteCourses,
+  canManageCourses,
+  canReadCourses,
+  getRole,
+} from '../../utils/auth'
 
 const ShowShow = () => {
   const { id } = useParams()
-  const [course, setCourse] = useState({})
+  const role = getRole()
+  const canRead = canReadCourses(role)
+  const canEdit = canManageCourses(role)
+  const canDelete = canDeleteCourses(role)
   const navigate = useNavigate()
-
-
 
   // Por defecto NO editamos (solo lectura)
   const [isEditing, setIsEditing] = useState(false)
@@ -16,20 +23,37 @@ const ShowShow = () => {
   const [data, setData] = useState({
     title: '',
     description: '',
+    category: '',
+    startDate: '',
+    endDate: '',
+    location: '',
   })
 
   const getCourses = async () => {
+    if (!canRead) return
     if (!id || id === '0' || id === 'new') return
     const res = await sendRequest('GET', `/courses/show/` + id)
-    if (res && res.succes) {
-      setData(res.data)
+    if (res && res.success) {
+      setData({
+        title: res.data.title || '',
+        description: res.data.description || '',
+        category: res.data.category || '',
+        startDate: res.data.startDate ? res.data.startDate.slice(0, 10) : '',
+        endDate: res.data.endDate ? res.data.endDate.slice(0, 10) : '',
+        location: res.data.location || '',
+      })
+    } else {
+      alert('No se pudo cargar el curso')
     }
   }
 
   const fields = [
     { key: 'title', label: 'Titulo', type: 'text' },
-    { key: 'description', label: 'Descripcion', type: 'text' },
-
+    { key: 'description', label: 'Descripcion', type: 'textarea' },
+    { key: 'category', label: 'Categoría', type: 'text' },
+    { key: 'startDate', label: 'Fecha de inicio', type: 'date' },
+    { key: 'endDate', label: 'Fecha de fin', type: 'date' },
+    { key: 'location', label: 'Ubicación', type: 'text' },
   ]
 
   const handleChange = (fields, value) => {
@@ -40,53 +64,63 @@ const ShowShow = () => {
     const dataToSend = {
       title: data.title,
       description: data.description,
+      category: data.category,
+      startDate: data.startDate,
+      endDate: data.endDate,
+      location: data.location,
     }
-    console.log("Enviando PUT a /courses/" + id, dataToSend)
-
     const res = await sendRequest('PUT', `/courses/${id}`, dataToSend)
 
-    if (res && res.succes) {
-      alert("Se ha actualizado correctamente")
+    if (res && res.success) {
+      alert('Se ha actualizado correctamente')
       navigate(`/courses`)
     } else {
-      alert("Error" + res.status + "" + (res.data?.message || res.message))
+      alert('Error ' + res.status + ' ' + (res.data?.message || res.message))
     }
   }
 
   const handleDelete = async () => {
+    if (!canDelete) return
     if (window.confirm('¿Estás seguro de que quieres eliminar este curso?')) {
       const res = await sendRequest('DELETE', `/courses/${id}`)
-      if (res && res.succes) {
-        alert("Curso eliminado correctamente")
+      if (res && res.success) {
+        alert('Curso eliminado correctamente')
         navigate('/courses')
       } else {
-        alert("Error al eliminar: " + (res.data?.message || res.message))
+        alert('Error al eliminar: ' + (res.data?.message || res.message))
       }
     }
   }
 
   useEffect(() => {
+    if (!canRead) {
+      navigate('/login')
+      return
+    }
     getCourses()
-  }, [id])
+  }, [id, canRead])
 
   return (
     <div>
       <h1>Detalles del curso</h1>
       <h5>ID: {id}</h5>
 
-      <div style={{ marginBottom: '15px' }}>
-        {!isEditing ? (
+      <div style={{ marginBottom: '15px', display: 'flex', gap: '10px' }}>
+        <button onClick={() => navigate('/panel')}>Volver al panel</button>
+        <button onClick={() => navigate('/courses')}>Volver al listado</button>
+        {canEdit && !isEditing ? (
           <button onClick={() => setIsEditing(true)}>Editar</button>
-        ) : (
+        ) : canEdit ? (
           <button onClick={() => setIsEditing(false)}>Cancelar Edición</button>
+        ) : null}
+        {canDelete && (
+          <button
+            onClick={handleDelete}
+            style={{ backgroundColor: 'red', color: 'white' }}
+          >
+            Eliminar
+          </button>
         )}
-        {' '}
-        <button
-          onClick={handleDelete}
-          style={{ backgroundColor: 'red', color: 'white', marginLeft: '10px' }}
-        >
-          Eliminar
-        </button>
       </div>
       <GenericFrom
         fields={fields}
@@ -94,7 +128,7 @@ const ShowShow = () => {
         onChange={handleChange}
         onBack={() => navigate(`/courses`)}
         onSave={handleSave}
-        isEditing={isEditing}
+        isEditing={isEditing && canEdit}
       />
     </div>
   )

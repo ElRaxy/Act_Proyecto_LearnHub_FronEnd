@@ -1,31 +1,59 @@
 import React, { useEffect, useState } from 'react'
 import { sendRequest } from '../../utils/functions'
 import { useNavigate } from 'react-router-dom'
+import {
+  canDeleteEnrollments,
+  canManageEnrollments,
+  canViewEnrollments,
+  getRole,
+} from '../../utils/auth'
 
 const IndexEnrollments = () => {
   const [enrollments, setEnrollments] = useState([])
   const navigate = useNavigate()
+  const role = getRole()
+  const canView = canViewEnrollments(role)
+  const canCreate = canManageEnrollments(role)
+  const canDelete = canDeleteEnrollments(role)
 
-const getEnrollments = async () => {
+  const getEnrollments = async () => {
+    if (!canView) return
     const res = await sendRequest('GET', '/enrollments')
-    console.log("Respuesta completa de la función:", res) // <-- Mira esto en la consola
-
-    // Verifica EXACTAMENTE cómo se escribe la propiedad en tu functions.js
-    if (res.succes === true || res.success === true) { 
-      setEnrollments(res.data)
-    } else {
-      console.error("No se pudo cargar: res.succes es falso o indefinido")
-    }
+    if (!res.success) return alert(res.message)
+    setEnrollments(Array.isArray(res.data) ? res.data : [])
   }
 
   useEffect(() => {
+    if (!canView) {
+      navigate('/panel')
+      return
+    }
     getEnrollments()
-  }, [])
+  }, [canView])
+
+  const handleDelete = async id => {
+    if (!canDelete) return
+    if (!window.confirm('¿Eliminar matrícula?')) return
+
+    const res = await sendRequest('DELETE', `/enrollments/${id}`)
+    if (res.success) {
+      getEnrollments()
+      return
+    }
+    alert(res.data?.message || res.message || 'No se pudo eliminar la matrícula')
+  }
 
   return (
     <div style={{ padding: '20px' }}>
       <h1>Listado de Matrículas</h1>
-      <button onClick={() => navigate('/enrollments/new')}>Nueva Matrícula</button>
+      <div style={{ display: 'flex', gap: '10px', marginBottom: '16px' }}>
+        <button onClick={() => navigate('/panel')}>Volver al panel</button>
+        {canCreate && (
+          <button onClick={() => navigate('/enrollments/new')}>
+            Nueva Matrícula
+          </button>
+        )}
+      </div>
       
       <table
         border="1"
@@ -39,14 +67,11 @@ const getEnrollments = async () => {
           </tr>
         </thead>
         <tbody>
-          {enrollments.map((e) => (
+          {enrollments.map(e => (
             <tr key={e._id}>
-              {/* Solo mostramos el nombre del estudiante */}
               <td>
                 {e.userId ? `${e.userId.firstName} ${e.userId.lastName}` : 'N/A'}
               </td>
-              
-              {/* Solo mostramos el título del curso */}
               <td>
                 {e.courseId ? e.courseId.title : 'N/A'}
               </td> 
@@ -55,6 +80,14 @@ const getEnrollments = async () => {
                 <button onClick={() => navigate(`/enrollments/${e._id}`)}>
                   Detalles
                 </button>
+                {canDelete && (
+                  <button
+                    onClick={() => handleDelete(e._id)}
+                    style={{ color: 'red', marginLeft: '5px' }}
+                  >
+                    Borrar
+                  </button>
+                )}
               </td>
             </tr>
           ))}

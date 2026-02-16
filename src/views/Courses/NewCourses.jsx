@@ -1,10 +1,12 @@
 import GenericFrom from '../../components/GenericFrom' // Verifica que esta ruta sea correcta
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { sendRequest } from '../../utils/function'
+import { sendRequest } from '../../utils/functions'
+import { canManageCourses, getRole } from '../../utils/auth'
 
 const NewCourses = () => {
   const navigate = useNavigate()
+  const role = getRole()
 
   const [data, setData] = useState({
     title: '',
@@ -36,6 +38,16 @@ const NewCourses = () => {
     } else {
       alert('Error: ' + (res.data?.message || res.message))
     }
+  }
+
+  if (!canManageCourses(role)) {
+    return (
+      <div className="wrap">
+        <h1>Crear Curso</h1>
+        <p>No tienes permisos para crear cursos.</p>
+        <button onClick={() => navigate('/courses')}>Volver</button>
+      </div>
+    )
   }
 
   return (

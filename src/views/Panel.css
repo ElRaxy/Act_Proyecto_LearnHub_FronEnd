@@ -79,8 +79,9 @@
   transition: all 0.3s ease;
 }
 
-.panel-item i {
-  font-size: 5.5rem;
+.panel-icon {
+  width: 5.5rem;
+  height: 5.5rem;
   color: #7ab4ff;
 }
 
@@ -121,8 +122,9 @@
     height: 130px;
   }
 
-  .panel-item i {
-    font-size: 4.5rem;
+  .panel-icon {
+    width: 4.5rem;
+    height: 4.5rem;
   }
 
   .panel-wrap h1 {
@@ -143,7 +145,8 @@
     height: 110px;
   }
 
-  .panel-item i {
-    font-size: 3.8rem;
+  .panel-icon {
+    width: 3.8rem;
+    height: 3.8rem;
   }
 }

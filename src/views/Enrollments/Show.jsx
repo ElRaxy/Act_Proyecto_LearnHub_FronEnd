@@ -2,10 +2,20 @@ import React, { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { sendRequest } from '../../utils/functions'
 import GenericFrom from '../../components/GenericFrom'
+import {
+  canDeleteEnrollments,
+  canManageEnrollments,
+  canViewEnrollments,
+  getRole,
+} from '../../utils/auth'
 
 const ShowEnrollment = () => {
   const { id } = useParams()
   const navigate = useNavigate()
+  const role = getRole()
+  const canView = canViewEnrollments(role)
+  const canEdit = canManageEnrollments(role)
+  const canDelete = canDeleteEnrollments(role)
   const [enrollment, setEnrollment] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -22,6 +32,10 @@ const ShowEnrollment = () => {
 
   // Cargar matrícula
   useEffect(() => {
+    if (!canView) {
+      navigate('/panel')
+      return
+    }
     const fetchEnrollment = async () => {
       setLoading(true)
       setError('')
@@ -41,11 +55,11 @@ const ShowEnrollment = () => {
       setLoading(false)
     }
     fetchEnrollment()
-  }, [id])
+  }, [id, canView])
 
   // Cargar usuarios y cursos solo cuando se entra en modo edición
   useEffect(() => {
-    if (isEditing) {
+    if (isEditing && canEdit) {
       const fetchUsersAndCourses = async () => {
         const usersRes = await sendRequest('GET', '/users')
         const coursesRes = await sendRequest('GET', '/courses')
@@ -54,7 +68,7 @@ const ShowEnrollment = () => {
       }
       fetchUsersAndCourses()
     }
-  }, [isEditing])
+  }, [isEditing, canEdit])
 
   // Campos del formulario
   const fields = [
@@ -120,6 +134,18 @@ const ShowEnrollment = () => {
     }
   }
 
+  const handleDelete = async () => {
+    if (!canDelete) return
+    if (!window.confirm('¿Eliminar matrícula?')) return
+    const res = await sendRequest('DELETE', `/enrollments/${id}`)
+    if (res.success) {
+      alert('Matrícula eliminada')
+      navigate('/enrollments')
+      return
+    }
+    alert(res.data?.message || res.message || 'No se pudo eliminar')
+  }
+
   if (loading) return <div>Cargando matrícula...</div>
   if (error) return <div style={{ color: 'red' }}>{error}</div>
   if (!enrollment) return <div>No se encontró la matrícula.</div>
@@ -127,16 +153,15 @@ const ShowEnrollment = () => {
   return (
     <div style={{ padding: '20px' }}>
       <h1>Detalle de Matrícula</h1>
-      <div style={{ marginBottom: '15px' }}>
-        {!isEditing && (
-          <button onClick={() => setIsEditing(true)}>Editar</button>
-        )}
-        <button
-          onClick={() => navigate('/enrollments')}
-          style={{ marginLeft: '10px' }}
-        >
+      <div style={{ marginBottom: '15px', display: 'flex', gap: '10px' }}>
+        <button onClick={() => navigate('/panel')}>Volver al panel</button>
+        <button onClick={() => navigate('/enrollments')}>
           Volver al listado
         </button>
+        {!isEditing && canEdit && (
+          <button onClick={() => setIsEditing(true)}>Editar</button>
+        )}
+        {canDelete && <button onClick={handleDelete}>Eliminar</button>}
       </div>
       {isEditing ? (
         <GenericFrom

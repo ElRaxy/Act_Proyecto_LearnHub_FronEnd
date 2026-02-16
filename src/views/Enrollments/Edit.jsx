@@ -31,8 +31,8 @@ const EditEnrollment = () => {
   const getEnrollment = async () => {
     const res = await sendRequest('GET', `/enrollments/${id}`)
     
-    // 1. Verificamos 'success' (como sale en tu consola)
-    if (res.success || res.succes) {
+    // 1. Verificamos success
+    if (res.success) {
       
       // 2. SOLUCIÓN CLAVE: Si res.data es un Array, tomamos la posición [0]
       const d = Array.isArray(res.data) ? res.data[0] : res.data
@@ -73,7 +73,7 @@ const EditEnrollment = () => {
 
     const res = await sendRequest('PUT', `/enrollments/${id}`, dataToSend)
     
-    if (res.success || res.succes) {
+    if (res.success) {
       alert('Matrícula actualizada')
       navigate('/enrollments')
     } else {
