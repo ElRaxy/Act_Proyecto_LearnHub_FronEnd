@@ -286,32 +286,51 @@ a:hover {
 
 .topnav {
   position: fixed;
-  top: 0;
+  top: 10px;
   left: 0;
   right: 0;
-  height: 64px;
-  background: rgba(255, 255, 255, 0.9);
+  width: min(1160px, calc(100% - 22px));
+  margin: 0 auto;
+  min-height: 64px;
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 14px 30px rgba(16, 40, 72, 0.1);
   z-index: 1000;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding: 0 18px;
+  padding: 10px 14px;
 }
 
 .topnav-left,
 .topnav-right {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .topnav-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f4f8ff;
+  border: 1px solid #d8e6fb;
+  border-radius: 10px;
+  padding: 7px 10px;
   font-weight: 800;
   color: #0f2949;
-  margin-right: 8px;
+  margin-right: 4px;
+}
+
+.topnav-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #60a5fa, #2563eb);
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
 }
 
 .topnav-links {
@@ -321,14 +340,18 @@ a:hover {
 }
 
 .topnav-link {
-  padding: 8px 10px;
-  border-radius: 9px;
+  padding: 7px 11px;
+  border-radius: 999px;
   color: #24466f;
+  border: 1px solid transparent;
   font-weight: 700;
+  font-size: 0.92rem;
+  transition: 0.18s ease;
 }
 
 .topnav-link.active {
-  background: #e9f1ff;
+  background: #e8f0ff;
+  border-color: #bdd3f5;
   color: #18468f;
 }
 
@@ -336,20 +359,32 @@ a:hover {
   font-size: 0.9rem;
   color: #4c6280;
   font-weight: 700;
+  background: #f5f9ff;
+  border: 1px solid #dbe8f8;
+  border-radius: 999px;
+  padding: 7px 11px;
+}
+
+.topnav-session,
+.topnav-auth {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 @media (max-width: 780px) {
   body {
-    padding-top: 112px;
+    padding-top: 124px;
   }
 
   .topnav {
-    height: auto;
+    top: 8px;
+    width: calc(100% - 14px);
     min-height: 96px;
     flex-direction: column;
     align-items: stretch;
     justify-content: center;
-    padding: 8px 12px;
+    padding: 8px 10px;
   }
 
   .topnav-left,
@@ -359,6 +394,13 @@ a:hover {
 
   .topnav-links {
     overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .topnav-user {
+    max-width: 58vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
   }
 

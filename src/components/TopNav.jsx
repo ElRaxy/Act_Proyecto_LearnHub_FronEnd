@@ -32,8 +32,12 @@ const TopNav = () => {
   return (
     <header className="topnav">
       <div className="topnav-left">
-        <NavLink to={hasSession ? '/panel' : '/courses'} className="topnav-logo">
-          LearnHub
+        <NavLink
+          to={hasSession ? '/panel' : '/courses'}
+          className="topnav-logo"
+        >
+          <span className="topnav-dot" />
+          <span>LearnHub</span>
         </NavLink>
         <nav className="topnav-links">
           {canReadCourses(role) && (
@@ -56,21 +60,21 @@ const TopNav = () => {
 
       <div className="topnav-right">
         {hasSession ? (
-          <>
+          <div className="topnav-session">
             <span className="topnav-user">Hola, {userName}</span>
             <button className="btn btn-danger" onClick={onLogout}>
               Cerrar sesión
             </button>
-          </>
+          </div>
         ) : (
-          <>
+          <div className="topnav-auth">
             <NavLink to="/login" className="btn btn-ghost">
               Entrar
             </NavLink>
             <NavLink to="/register" className="btn btn-primary">
               Registro
             </NavLink>
-          </>
+          </div>
         )}
       </div>
     </header>
