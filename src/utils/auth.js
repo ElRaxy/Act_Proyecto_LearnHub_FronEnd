@@ -9,7 +9,7 @@ export const isAlumno = role => role === 'ALUMNO'
 export const isAuthenticatedRole = role =>
   isAdmin(role) || isProfesor(role) || isAlumno(role)
 
-export const canReadCourses = role => isAuthenticatedRole(role)
+export const canReadCourses = role => isAuthenticatedRole(role) || isGuest(role)
 export const canManageCourses = role => isAdmin(role) || isProfesor(role)
 export const canDeleteCourses = role => isAdmin(role)
 

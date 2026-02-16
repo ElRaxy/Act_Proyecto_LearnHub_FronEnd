@@ -7,6 +7,7 @@ import {
   canReadCourses,
   getRole,
 } from '../../utils/auth'
+import { confirmAction, notifyError } from '../../utils/notify'
 
 const IndexCourses = () => {
   const [courses, setCourses] = useState([])
@@ -22,7 +23,7 @@ const IndexCourses = () => {
     if (res.success) {
       setCourses(res.data)
     } else {
-      alert(res.message)
+      await notifyError(res.data?.message || res.message || 'No se pudo cargar cursos')
     }
   }
 
@@ -36,14 +37,21 @@ const IndexCourses = () => {
 
   const handleDelete = async id => {
     if (!canDelete) return
-    if (!window.confirm('¿Eliminar curso?')) return
+    const confirmed = await confirmAction({
+      title: 'Eliminar curso',
+      text: 'Esta acción no se puede deshacer.',
+      confirmButtonText: 'Sí, eliminar',
+    })
+    if (!confirmed) return
 
     const res = await sendRequest('DELETE', `/courses/${id}`)
     if (res.success) {
       getCourses()
       return
     }
-    alert(res.data?.message || res.message || 'No se pudo eliminar el curso')
+    await notifyError(
+      res.data?.message || res.message || 'No se pudo eliminar el curso'
+    )
   }
 
   return (

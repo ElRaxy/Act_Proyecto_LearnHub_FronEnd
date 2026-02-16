@@ -4,8 +4,21 @@ import './index.css'
 import App from './App.jsx'
 import axios from "axios" //npm i axios
 
-// Configuración de variables de entorno
-const host = import.meta.env.VITE_BASE_URL_BACKEND
+const clean = value => (value || '').replace(/"/g, '').replace(/\/+$/, '')
+
+const getBaseUrl = () => {
+  const target = (import.meta.env.VITE_BACKEND_TARGET || '').toLowerCase()
+  const localUrl = clean(import.meta.env.VITE_BASE_URL_BACKEND_LOCAL)
+  const cloudUrl = clean(import.meta.env.VITE_BASE_URL_BACKEND_CLOUD)
+  const legacyUrl = clean(import.meta.env.VITE_BASE_URL_BACKEND)
+
+  if (target === 'local' && localUrl) return localUrl
+  if (target === 'cloud' && cloudUrl) return cloudUrl
+  if (legacyUrl) return legacyUrl
+  return cloudUrl || localUrl || ''
+}
+
+const host = getBaseUrl()
 
 // Configuración global de Axios
 window.axios = axios

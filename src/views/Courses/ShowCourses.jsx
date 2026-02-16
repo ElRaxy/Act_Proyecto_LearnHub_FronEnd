@@ -8,6 +8,7 @@ import {
   canReadCourses,
   getRole,
 } from '../../utils/auth'
+import { confirmAction, notifyError, notifySuccess } from '../../utils/notify'
 
 const ShowShow = () => {
   const { id } = useParams()
@@ -43,7 +44,7 @@ const ShowShow = () => {
         location: res.data.location || '',
       })
     } else {
-      alert('No se pudo cargar el curso')
+      await notifyError('No se pudo cargar el curso')
     }
   }
 
@@ -72,23 +73,30 @@ const ShowShow = () => {
     const res = await sendRequest('PUT', `/courses/${id}`, dataToSend)
 
     if (res && res.success) {
-      alert('Se ha actualizado correctamente')
+      await notifySuccess('Se ha actualizado correctamente')
       navigate(`/courses`)
     } else {
-      alert('Error ' + res.status + ' ' + (res.data?.message || res.message))
+      await notifyError(
+        'Error ' + res.status + ' ' + (res.data?.message || res.message)
+      )
     }
   }
 
   const handleDelete = async () => {
     if (!canDelete) return
-    if (window.confirm('¿Estás seguro de que quieres eliminar este curso?')) {
-      const res = await sendRequest('DELETE', `/courses/${id}`)
-      if (res && res.success) {
-        alert('Curso eliminado correctamente')
-        navigate('/courses')
-      } else {
-        alert('Error al eliminar: ' + (res.data?.message || res.message))
-      }
+    const confirmed = await confirmAction({
+      title: 'Eliminar curso',
+      text: '¿Estás seguro de que quieres eliminar este curso?',
+      confirmButtonText: 'Sí, eliminar',
+    })
+    if (!confirmed) return
+
+    const res = await sendRequest('DELETE', `/courses/${id}`)
+    if (res && res.success) {
+      await notifySuccess('Curso eliminado correctamente')
+      navigate('/courses')
+    } else {
+      await notifyError('Error al eliminar: ' + (res.data?.message || res.message))
     }
   }
 

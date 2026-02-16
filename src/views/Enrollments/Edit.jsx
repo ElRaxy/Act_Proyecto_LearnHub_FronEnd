@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import GenericFrom from '../../components/GenericFrom'
 import { useNavigate, useParams } from 'react-router-dom'
 import { sendRequest } from '../../utils/functions'
+import { notifyError, notifySuccess } from '../../utils/notify'
 
 const EditEnrollment = () => {
   const navigate = useNavigate()
@@ -46,11 +47,13 @@ const EditEnrollment = () => {
           notes: d.notes || ''
         })
       } else {
-        alert('La matrícula no contiene datos válidos')
+        await notifyError('La matrícula no contiene datos válidos')
         navigate('/enrollments')
       }
     } else {
-      alert('No se pudo encontrar la matrícula: ' + (res.message || 'Error 404'))
+      await notifyError(
+        'No se pudo encontrar la matrícula: ' + (res.message || 'Error 404')
+      )
       navigate('/enrollments')
     }
   }
@@ -74,10 +77,10 @@ const EditEnrollment = () => {
     const res = await sendRequest('PUT', `/enrollments/${id}`, dataToSend)
     
     if (res.success) {
-      alert('Matrícula actualizada')
+      await notifySuccess('Matrícula actualizada')
       navigate('/enrollments')
     } else {
-      alert('Error al guardar: ' + res.message)
+      await notifyError('Error al guardar: ' + (res.data?.message || res.message))
     }
   }
 

@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { sendRequest } from '../../utils/functions'
 import { useNavigate, Link } from 'react-router-dom'
+import { notifyError, notifySuccess } from '../../utils/notify'
 
 const Register = () => {
   const [dni, setDni] = useState('')
@@ -14,9 +15,19 @@ const Register = () => {
   const [confirmPassword, setConfirmPassword] = useState('')
   const navigate = useNavigate()
 
+  const passwordRegex =
+    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[-_!?,@#$%^&*()])[A-Za-z\d-_!?,@#$%^&*()]{8,}$/
+
   const handleRegister = async () => {
     if (password !== confirmPassword) {
-      alert('Las contraseñas no coinciden')
+      await notifyError('Las contraseñas no coinciden')
+      return
+    }
+
+    if (!passwordRegex.test(password)) {
+      await notifyError(
+        'La contraseña debe tener 8+ caracteres, mayúscula, minúscula, número y un carácter especial.'
+      )
       return
     }
 
@@ -32,10 +43,12 @@ const Register = () => {
     })
 
     if (res.success) {
-      alert('Usuario registrado correctamente. Ahora puedes iniciar sesión.')
-      navigate('/usuarios')
+      await notifySuccess(
+        'Usuario registrado correctamente. Ahora puedes iniciar sesión.'
+      )
+      navigate('/login')
     } else {
-      alert('Error: ' + res.message)
+      await notifyError(res.data?.message || res.message || 'Error al registrar')
     }
   }
 

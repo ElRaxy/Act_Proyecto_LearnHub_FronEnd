@@ -1,7 +1,12 @@
 import React from 'react'
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { sendRequest } from '../utils/functions'
-import { getRole } from '../utils/auth'
+import {
+  canReadCourses,
+  canViewEnrollments,
+  canViewUsersList,
+  getRole,
+} from '../utils/auth'
 
 const TopNav = () => {
   const location = useLocation()
@@ -22,32 +27,51 @@ const TopNav = () => {
     location.pathname === '/login' || location.pathname === '/register'
   const hasSession = Boolean(localStorage.getItem('token'))
 
-  if (isLoginOrRegister || !hasSession) return null
+  if (isLoginOrRegister) return null
 
   return (
     <header className="topnav">
       <div className="topnav-left">
-        <NavLink to="/panel" className="topnav-logo">
+        <NavLink to={hasSession ? '/panel' : '/courses'} className="topnav-logo">
           LearnHub
         </NavLink>
         <nav className="topnav-links">
-          <NavLink to="/courses" className="topnav-link">
-            Cursos
-          </NavLink>
-          <NavLink to="/usuarios" className="topnav-link">
-            Usuarios
-          </NavLink>
-          <NavLink to="/enrollments" className="topnav-link">
-            Matrículas
-          </NavLink>
+          {canReadCourses(role) && (
+            <NavLink to="/courses" className="topnav-link">
+              Cursos
+            </NavLink>
+          )}
+          {hasSession && canViewUsersList(role) && (
+            <NavLink to="/usuarios" className="topnav-link">
+              Usuarios
+            </NavLink>
+          )}
+          {hasSession && canViewEnrollments(role) && (
+            <NavLink to="/enrollments" className="topnav-link">
+              Matrículas
+            </NavLink>
+          )}
         </nav>
       </div>
 
       <div className="topnav-right">
-        <span className="topnav-user">Hola, {userName}</span>
-        <button className="btn btn-danger" onClick={onLogout}>
-          Cerrar sesión
-        </button>
+        {hasSession ? (
+          <>
+            <span className="topnav-user">Hola, {userName}</span>
+            <button className="btn btn-danger" onClick={onLogout}>
+              Cerrar sesión
+            </button>
+          </>
+        ) : (
+          <>
+            <NavLink to="/login" className="btn btn-ghost">
+              Entrar
+            </NavLink>
+            <NavLink to="/register" className="btn btn-primary">
+              Registro
+            </NavLink>
+          </>
+        )}
       </div>
     </header>
   )

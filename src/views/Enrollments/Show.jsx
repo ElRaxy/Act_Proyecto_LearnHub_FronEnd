@@ -8,6 +8,7 @@ import {
   canViewEnrollments,
   getRole,
 } from '../../utils/auth'
+import { confirmAction, notifyError, notifySuccess } from '../../utils/notify'
 
 const ShowEnrollment = () => {
   const { id } = useParams()
@@ -127,23 +128,30 @@ const ShowEnrollment = () => {
     }
     const res = await sendRequest('PUT', `/enrollments/${id}`, dataToSend)
     if (res && res.success) {
-      alert("Matrícula actualizada correctamente")
+      await notifySuccess('Matrícula actualizada correctamente')
       navigate('/enrollments') // Redirige al listado
     } else {
-      alert("Error al actualizar: " + (res.data?.message || res.message))
+      await notifyError(
+        'Error al actualizar: ' + (res.data?.message || res.message)
+      )
     }
   }
 
   const handleDelete = async () => {
     if (!canDelete) return
-    if (!window.confirm('¿Eliminar matrícula?')) return
+    const confirmed = await confirmAction({
+      title: 'Eliminar matrícula',
+      text: 'Esta acción no se puede deshacer.',
+      confirmButtonText: 'Sí, eliminar',
+    })
+    if (!confirmed) return
     const res = await sendRequest('DELETE', `/enrollments/${id}`)
     if (res.success) {
-      alert('Matrícula eliminada')
+      await notifySuccess('Matrícula eliminada')
       navigate('/enrollments')
       return
     }
-    alert(res.data?.message || res.message || 'No se pudo eliminar')
+    await notifyError(res.data?.message || res.message || 'No se pudo eliminar')
   }
 
   if (loading) return <div className="app-page">Cargando matrícula...</div>

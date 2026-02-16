@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { sendRequest } from '../../utils/functions'
 import { canManageCourses, getRole } from '../../utils/auth'
+import { notifyError, notifySuccess } from '../../utils/notify'
 
 const NewCourses = () => {
   const navigate = useNavigate()
@@ -32,11 +33,11 @@ const NewCourses = () => {
 
   const handleSave = async () => {
     const res = await sendRequest('POST', '/courses', data)
-    if (res.success || res.status === 201 || res.status === 200) { 
-      alert('Curso creado correctamente')
+    if (res.success || res.status === 201 || res.status === 200) {
+      await notifySuccess('Curso creado correctamente')
       navigate(`/courses`)
     } else {
-      alert('Error: ' + (res.data?.message || res.message))
+      await notifyError(res.data?.message || res.message || 'Error al crear curso')
     }
   }
 

@@ -27,7 +27,7 @@ function App() {
       <TopNav />
       <Routes>
         {/* Redireccion al login */}
-        <Route path="/" element={<Navigate to="/login" replace />} />
+        <Route path="/" element={<Navigate to="/courses" replace />} />
         {/* Login y Registro */}
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />

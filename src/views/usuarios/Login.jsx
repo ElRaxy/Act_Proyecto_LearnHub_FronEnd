@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { sendRequest } from '../../utils/functions'
 import { useNavigate, Link } from 'react-router-dom'
+import { notifyError, notifySuccess } from '../../utils/notify'
 
 const Login = () => {
   const [email, setEmail] = useState('')
@@ -23,10 +24,10 @@ const Login = () => {
           'Usuario'
       )
 
-      alert('¡Bienvenido!')
+      await notifySuccess('¡Bienvenido!')
       navigate('/panel') // Redirigiremos al panel tras el éxito
     } else {
-      alert('Error: ' + res.message)
+      await notifyError(res.data?.message || res.message || 'Error al iniciar sesión')
     }
   }
 

@@ -3,6 +3,7 @@ import GenericFrom from '../../components/GenericFrom'
 import { useNavigate } from 'react-router-dom'
 import { sendRequest } from '../../utils/functions'
 import { canManageEnrollments, getRole } from '../../utils/auth'
+import { notifyError, notifySuccess } from '../../utils/notify'
 
 const NewEnrollment = () => {
   const navigate = useNavigate()
@@ -85,9 +86,10 @@ const NewEnrollment = () => {
   const handleSave = async () => {
     const res = await sendRequest('POST', '/enrollments', data)
     if (res.success) {
+      await notifySuccess('Matrícula creada correctamente')
       navigate('/enrollments')
     } else {
-      alert(res.message || 'Error al crear la matrícula')
+      await notifyError(res.data?.message || res.message || 'Error al crear la matrícula')
     }
   }
 

@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { sendRequest } from '../../utils/functions'
 import GenericFrom from '../../components/GenericFrom'
 import { canEditUser, canViewUsersList, getRole } from '../../utils/auth'
+import { notifyError, notifySuccess } from '../../utils/notify'
 
 const ShowUsuario = () => {
   const { id } = useParams()
@@ -52,8 +53,10 @@ const ShowUsuario = () => {
     const res = await sendRequest("PUT", "/users/" + id, userData)
     if (res.success) {
       setIsEditing(false)
-      alert("Cambios guardados con éxito")
+      await notifySuccess('Cambios guardados con éxito')
+      return
     }
+    await notifyError(res.data?.message || res.message || 'No se pudo guardar')
   }
 
   return (

@@ -7,6 +7,7 @@ import {
   canViewUsersList,
   getRole,
 } from '../../utils/auth'
+import { confirmAction, notifyError } from '../../utils/notify'
 
 const Index = () => {
   const [usuarios, setUsuarios] = useState([])
@@ -24,10 +25,19 @@ const Index = () => {
 
   const eliminar = async id => {
     if (!canDelete) return
-    if (window.confirm('¿Eliminar usuario?')) {
-      const res = await sendRequest('DELETE', '/users/' + id, {})
-      if (res.success) getUsuarios()
+    const confirmed = await confirmAction({
+      title: 'Eliminar usuario',
+      text: 'Esta acción no se puede deshacer.',
+      confirmButtonText: 'Sí, eliminar',
+    })
+    if (!confirmed) return
+
+    const res = await sendRequest('DELETE', '/users/' + id, {})
+    if (res.success) {
+      getUsuarios()
+      return
     }
+    await notifyError(res.data?.message || res.message || 'No se pudo eliminar el usuario')
   }
 
   useEffect(() => {

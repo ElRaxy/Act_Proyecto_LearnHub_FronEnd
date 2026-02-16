@@ -7,6 +7,7 @@ import {
   canViewEnrollments,
   getRole,
 } from '../../utils/auth'
+import { confirmAction, notifyError } from '../../utils/notify'
 
 const IndexEnrollments = () => {
   const [enrollments, setEnrollments] = useState([])
@@ -19,7 +20,10 @@ const IndexEnrollments = () => {
   const getEnrollments = async () => {
     if (!canView) return
     const res = await sendRequest('GET', '/enrollments')
-    if (!res.success) return alert(res.message)
+    if (!res.success) {
+      await notifyError(res.data?.message || res.message || 'No se pudo cargar matrículas')
+      return
+    }
     setEnrollments(Array.isArray(res.data) ? res.data : [])
   }
 
@@ -33,14 +37,21 @@ const IndexEnrollments = () => {
 
   const handleDelete = async id => {
     if (!canDelete) return
-    if (!window.confirm('¿Eliminar matrícula?')) return
+    const confirmed = await confirmAction({
+      title: 'Eliminar matrícula',
+      text: 'Esta acción no se puede deshacer.',
+      confirmButtonText: 'Sí, eliminar',
+    })
+    if (!confirmed) return
 
     const res = await sendRequest('DELETE', `/enrollments/${id}`)
     if (res.success) {
       getEnrollments()
       return
     }
-    alert(res.data?.message || res.message || 'No se pudo eliminar la matrícula')
+    await notifyError(
+      res.data?.message || res.message || 'No se pudo eliminar la matrícula'
+    )
   }
 
   return (
