@@ -1,13 +1,24 @@
-import React from 'react';
+import React from 'react'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
-import UsuariosIndex from "./views/usuarios/IndexUsuarios";
-import UsuariosShow from "./views/usuarios/ShowUsuarios";
-import Login from "./views/usuarios/Login"
-import Register from "./views/usuarios/Register"
-import Panel from "./views/Panel"
+
+//. Panel para elegir entre vistas
+import Panel from './views/Panel'
+
+//Login y Registro
+import Login from './views/usuarios/Login'
+import Register from './views/usuarios/Register'
+
+//Users
+import UsuariosIndex from './views/usuarios/IndexUsuarios'
+import UsuariosShow from './views/usuarios/ShowUsuarios'
+//Courses
 import IndexCourses from './views/Courses/IndexCourses'
 import NewCourses from './views/Courses/NewCourses'
 import ShowCourses from './views/Courses/ShowCourses'
+//Enrollments
+import IndexEnrollments from './views/Enrollments/Index'
+import NewEnrollment from './views/Enrollments/New'
+import ShowEnrollment from './views/Enrollments/Show'
 
 function App() {
   return (
@@ -27,6 +38,10 @@ function App() {
         <Route path="/courses" element={<IndexCourses />} />
         <Route path="/courses/new" element={<NewCourses />} />
         <Route path="/courses/:id" element={<ShowCourses />} />
+
+        <Route path="/enrollments" element={<IndexEnrollments />} />
+        <Route path="/enrollments/new" element={<NewEnrollment />} />
+        <Route path="/enrollments/:id" element={<ShowEnrollment />} />
       </Routes>
     </BrowserRouter>
   )

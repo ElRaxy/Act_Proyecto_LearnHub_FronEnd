@@ -39,6 +39,13 @@ const GenericFrom = ({ data, fields, onChange, onBack, onSave, isEditing }) => {
                       </option>
                     ))}
                 </select>
+              ) : type === 'textarea' ? (
+                <textarea
+                  value={data[key] || ''}
+                  onChange={e => onChange(key, e.target.value)}
+                  required
+                  readOnly={!isEditing}
+                />
               ) : (
                 <input
                   type={type || 'text'}
@@ -54,7 +61,6 @@ const GenericFrom = ({ data, fields, onChange, onBack, onSave, isEditing }) => {
           )
         })}
 
-        {/* Solo mostramos el botón de Guardar si isEditing es true */}
         {isEditing && <button type="submit">Guardar Cambios</button>}
       </form>
 

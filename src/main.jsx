@@ -4,8 +4,10 @@ import './index.css'
 import App from './App.jsx'
 import axios from "axios" //npm i axios
 
+// Configuración de variables de entorno
 const host = import.meta.env.VITE_BASE_URL_BACKEND
 
+// Configuración global de Axios
 window.axios = axios
 window.axios.defaults.baseURL = host
 window.axios.defaults.headers.common["Accept"] = "application/json"
