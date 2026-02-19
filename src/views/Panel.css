@@ -6,7 +6,7 @@
   color: #ffffff;
   position: relative;
   overflow: hidden;
-  font-family: 'Trebuchet MS', 'Segoe UI', Tahoma, sans-serif;
+  font-family: 'Manrope', 'Trebuchet MS', 'Segoe UI', Tahoma, sans-serif;
 }
 
 .panel-bg {
@@ -16,6 +16,11 @@
   background-size: 400% 400%;
   animation: panelGradientMove 15s ease infinite;
   z-index: -1;
+  transition: background var(--transition);
+}
+
+[data-theme='light'] .panel-bg {
+  background: linear-gradient(120deg, #e0ecff, #dbe8ff, #e0ecff);
 }
 
 @keyframes panelGradientMove {
@@ -40,8 +45,28 @@
   font-size: 3.5rem;
   margin-bottom: 4.5rem;
   color: #dbe9ff;
-  font-weight: 700;
-  letter-spacing: 0.5px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-shadow: 0 2px 24px rgba(0, 50, 120, 0.25);
+  animation: panelTitleIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+  opacity: 0;
+  position: relative;
+}
+
+[data-theme='light'] .panel-wrap h1 {
+  color: #1e3a5f;
+  text-shadow: 0 2px 16px rgba(30, 58, 95, 0.1);
+}
+
+@keyframes panelTitleIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .panel-options {
@@ -55,9 +80,10 @@
   width: 340px;
   height: 340px;
   border-radius: 32px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(16px);
-  border: 2px solid rgba(120, 160, 255, 0.3);
+  -webkit-backdrop-filter: blur(16px);
+  border: 2px solid rgba(120, 160, 255, 0.25);
   text-decoration: none;
   color: #ffffff;
   display: flex;
@@ -66,10 +92,11 @@
   justify-content: center;
   gap: 1.5rem;
   font-size: 1.75rem;
+  font-weight: 700;
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
 }
 
 .panel-iconFrame {
@@ -86,8 +113,7 @@
 }
 
 .panel-icon {
-  width: 5.5rem;
-  height: 5.5rem;
+  font-size: 5.5rem;
   color: #7ab4ff;
 }
 

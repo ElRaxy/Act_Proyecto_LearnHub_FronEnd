@@ -1,22 +1,23 @@
 import React from 'react'
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import TopNav from './components/TopNav'
 
-//. Panel para elegir entre vistas
+// Landing y Panel
+import Landing from './views/Landing'
 import Panel from './views/Panel'
 
-//Login y Registro
+// Login y Registro
 import Login from './views/usuarios/Login'
 import Register from './views/usuarios/Register'
 
-//Users
+// Users
 import UsuariosIndex from './views/usuarios/IndexUsuarios'
 import UsuariosShow from './views/usuarios/ShowUsuarios'
-//Courses
+// Courses
 import IndexCourses from './views/Courses/IndexCourses'
 import NewCourses from './views/Courses/NewCourses'
 import ShowCourses from './views/Courses/ShowCourses'
-//Enrollments
+// Enrollments
 import IndexEnrollments from './views/enrollments/Index'
 import NewEnrollment from './views/enrollments/New'
 import ShowEnrollment from './views/enrollments/Show'
@@ -26,8 +27,7 @@ function App() {
     <BrowserRouter>
       <TopNav />
       <Routes>
-        {/* Redireccion al login */}
-        <Route path="/" element={<Navigate to="/courses" replace />} />
+        <Route path="/" element={<Landing />} />
         {/* Login y Registro */}
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />

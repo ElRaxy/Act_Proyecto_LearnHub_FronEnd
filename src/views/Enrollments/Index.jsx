@@ -59,6 +59,7 @@ const IndexEnrollments = () => {
       <h1 className="app-title">Listado de Matrículas</h1>
       <div className="app-actions">
         <button className="btn btn-ghost" onClick={() => navigate('/panel')}>
+          <i className="fas fa-arrow-left" />
           Volver al panel
         </button>
         {canCreate && (
@@ -66,6 +67,7 @@ const IndexEnrollments = () => {
             className="btn btn-primary"
             onClick={() => navigate('/enrollments/new')}
           >
+            <i className="fas fa-plus" />
             Nueva Matrícula
           </button>
         )}
@@ -93,6 +95,7 @@ const IndexEnrollments = () => {
                   className="btn"
                   onClick={() => navigate(`/enrollments/${e._id}`)}
                 >
+                  <i className="fas fa-info-circle" />
                   Detalles
                 </button>
                 {canDelete && (
@@ -100,6 +103,7 @@ const IndexEnrollments = () => {
                     className="btn btn-danger"
                     onClick={() => handleDelete(e._id)}
                   >
+                    <i className="fas fa-trash-alt" />
                     Borrar
                   </button>
                 )}

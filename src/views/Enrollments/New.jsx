@@ -102,6 +102,7 @@ const NewEnrollment = () => {
       <h1 className="app-title">Crear Matrícula</h1>
       <div className="app-actions">
         <button className="btn btn-ghost" onClick={() => navigate('/enrollments')}>
+          <i className="fas fa-arrow-left" />
           Volver al listado
         </button>
       </div>

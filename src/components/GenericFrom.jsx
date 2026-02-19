@@ -64,10 +64,12 @@ const GenericFrom = ({ data, fields, onChange, onBack, onSave, isEditing }) => {
         <div className="app-actions">
           {isEditing && (
             <button className="btn btn-primary" type="submit">
+              <i className="fas fa-save" />
               Guardar Cambios
             </button>
           )}
           <button className="btn btn-ghost" type="button" onClick={onBack}>
+            <i className="fas fa-arrow-left" />
             Volver
           </button>
         </div>

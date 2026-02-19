@@ -115,22 +115,27 @@ const ShowShow = () => {
 
       <div className="app-actions">
         <button className="btn btn-ghost" onClick={() => navigate('/panel')}>
+          <i className="fas fa-arrow-left" />
           Volver al panel
         </button>
         <button className="btn btn-ghost" onClick={() => navigate('/courses')}>
+          <i className="fas fa-list" />
           Volver al listado
         </button>
         {canEdit && !isEditing ? (
           <button className="btn btn-primary" onClick={() => setIsEditing(true)}>
+            <i className="fas fa-edit" />
             Editar
           </button>
         ) : canEdit ? (
           <button className="btn" onClick={() => setIsEditing(false)}>
+            <i className="fas fa-times" />
             Cancelar Edición
           </button>
         ) : null}
         {canDelete && (
           <button className="btn btn-danger" onClick={handleDelete}>
+            <i className="fas fa-trash-alt" />
             Eliminar
           </button>
         )}

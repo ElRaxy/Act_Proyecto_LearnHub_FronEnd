@@ -52,6 +52,7 @@ const Index = () => {
       <h1 className="app-title">Gestión de Usuarios</h1>
       <div className="app-actions">
         <button className="btn btn-ghost" onClick={() => navigate('/panel')}>
+          <i className="fas fa-arrow-left" />
           Volver al panel
         </button>
       </div>
@@ -77,6 +78,7 @@ const Index = () => {
                     className="btn"
                     onClick={() => navigate('/usuarios/' + id)}
                   >
+                    <i className="fas fa-eye" />
                     {puedeEditar ? 'Ver / Editar' : 'Ver'}
                   </button>
                   {canDelete && (
@@ -84,6 +86,7 @@ const Index = () => {
                       className="btn btn-danger"
                       onClick={() => eliminar(id)}
                     >
+                      <i className="fas fa-trash-alt" />
                       Borrar
                     </button>
                   )}

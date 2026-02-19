@@ -60,6 +60,7 @@ const Login = () => {
         </div>
         <div className="auth-actions">
           <button className="btn btn-primary" onClick={handleLogin}>
+            <i className="fas fa-sign-in-alt" />
             Entrar
           </button>
         </div>
