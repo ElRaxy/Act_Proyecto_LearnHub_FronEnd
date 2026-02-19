@@ -152,9 +152,11 @@ const Register = () => {
         </div>
         <div className="auth-actions">
           <button className="btn btn-primary" onClick={handleRegister}>
+            <i className="fas fa-user-plus" />
             Registrar
           </button>
           <Link className="btn btn-ghost" to="/login">
+            <i className="fas fa-arrow-left" />
             Volver al login
           </Link>
         </div>

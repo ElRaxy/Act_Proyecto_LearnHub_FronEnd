@@ -65,19 +65,20 @@ const ShowUsuario = () => {
       <hr />
       <div className="app-actions">
         <button className="btn btn-ghost" onClick={() => navigate('/panel')}>
+          <i className="fas fa-arrow-left" />
           Volver al panel
         </button>
         <button className="btn btn-ghost" onClick={() => navigate('/usuarios')}>
+          <i className="fas fa-list" />
           Volver al listado
         </button>
+        {!isEditing && canEdit && (
+          <button className="btn btn-primary" onClick={() => setIsEditing(true)}>
+            <i className="fas fa-edit" />
+            Activar Edición
+          </button>
+        )}
       </div>
-      
-      {/* Botón visible para perfiles con permiso de edición */}
-      {!isEditing && canEdit && (
-        <button className="btn btn-primary" onClick={() => setIsEditing(true)}>
-          Activar Edición
-        </button>
-      )}
 
       <div>
         <GenericFrom 

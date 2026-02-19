@@ -28,6 +28,23 @@ window.axios.defaults.headers.common["Content-Type"] = "application/json"
 window.axios.defaults.headers.common["X-Requested-With"] = "XMLHttpRequest"
 window.axios.defaults.withCredentials = true//Trabajar con cookies (httpOnly - Token)
 
+// Inicializar tema antes de renderizar
+const getTheme = () => {
+  const savedTheme = localStorage.getItem('theme')
+  if (savedTheme) return savedTheme
+  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    return 'dark'
+  }
+  return 'light'
+}
+
+const initTheme = () => {
+  const theme = getTheme()
+  document.documentElement.setAttribute('data-theme', theme)
+}
+
+initTheme()
+
 createRoot(document.getElementById('root')).render(
     <App />
 )

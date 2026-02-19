@@ -7,6 +7,7 @@ import {
   canViewUsersList,
   getRole,
 } from '../utils/auth'
+import ThemeToggle from './ThemeToggle'
 
 const TopNav = () => {
   const location = useLocation()
@@ -33,25 +34,43 @@ const TopNav = () => {
     <header className="topnav">
       <div className="topnav-left">
         <NavLink
-          to={hasSession ? '/panel' : '/courses'}
+          to={hasSession ? '/panel' : '/'}
           className="topnav-logo"
         >
-          <span className="topnav-dot" />
+          <i className="fas fa-graduation-cap topnav-logo-icon" />
           <span>LearnHub</span>
         </NavLink>
         <nav className="topnav-links">
           {canReadCourses(role) && (
-            <NavLink to="/courses" className="topnav-link">
+            <NavLink
+              to="/courses"
+              className={({ isActive }) =>
+                `topnav-link${isActive ? ' active' : ''}`
+              }
+            >
+              <i className="fas fa-book" />
               Cursos
             </NavLink>
           )}
           {hasSession && canViewUsersList(role) && (
-            <NavLink to="/usuarios" className="topnav-link">
+            <NavLink
+              to="/usuarios"
+              className={({ isActive }) =>
+                `topnav-link${isActive ? ' active' : ''}`
+              }
+            >
+              <i className="fas fa-users" />
               Usuarios
             </NavLink>
           )}
           {hasSession && canViewEnrollments(role) && (
-            <NavLink to="/enrollments" className="topnav-link">
+            <NavLink
+              to="/enrollments"
+              className={({ isActive }) =>
+                `topnav-link${isActive ? ' active' : ''}`
+              }
+            >
+              <i className="fas fa-clipboard-list" />
               Matrículas
             </NavLink>
           )}
@@ -59,19 +78,23 @@ const TopNav = () => {
       </div>
 
       <div className="topnav-right">
+        <ThemeToggle />
         {hasSession ? (
           <div className="topnav-session">
             <span className="topnav-user">Hola, {userName}</span>
             <button className="btn btn-danger" onClick={onLogout}>
+              <i className="fas fa-sign-out-alt" />
               Cerrar sesión
             </button>
           </div>
         ) : (
           <div className="topnav-auth">
             <NavLink to="/login" className="btn btn-ghost">
+              <i className="fas fa-sign-in-alt" />
               Entrar
             </NavLink>
             <NavLink to="/register" className="btn btn-primary">
+              <i className="fas fa-user-plus" />
               Registro
             </NavLink>
           </div>

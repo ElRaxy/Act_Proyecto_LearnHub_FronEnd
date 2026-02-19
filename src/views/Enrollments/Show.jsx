@@ -163,18 +163,22 @@ const ShowEnrollment = () => {
       <h1 className="app-title">Detalle de Matrícula</h1>
       <div className="app-actions">
         <button className="btn btn-ghost" onClick={() => navigate('/panel')}>
+          <i className="fas fa-arrow-left" />
           Volver al panel
         </button>
         <button className="btn btn-ghost" onClick={() => navigate('/enrollments')}>
+          <i className="fas fa-list" />
           Volver al listado
         </button>
         {!isEditing && canEdit && (
           <button className="btn btn-primary" onClick={() => setIsEditing(true)}>
+            <i className="fas fa-edit" />
             Editar
           </button>
         )}
         {canDelete && (
           <button className="btn btn-danger" onClick={handleDelete}>
+            <i className="fas fa-trash-alt" />
             Eliminar
           </button>
         )}

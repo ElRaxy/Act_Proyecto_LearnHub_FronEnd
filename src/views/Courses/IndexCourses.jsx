@@ -59,6 +59,7 @@ const IndexCourses = () => {
       <h1 className="app-title">Listado de Cursos</h1>
       <div className="app-actions">
         <button className="btn btn-ghost" onClick={() => navigate('/panel')}>
+          <i className="fas fa-arrow-left" />
           Volver al panel
         </button>
         {canCreateOrEdit && (
@@ -66,6 +67,7 @@ const IndexCourses = () => {
             className="btn btn-primary"
             onClick={() => navigate('/courses/new')}
           >
+            <i className="fas fa-plus" />
             Nuevo Curso
           </button>
         )}
@@ -86,6 +88,7 @@ const IndexCourses = () => {
               <div className="entity-actions">
                 <Link to={`/courses/${m._id}`}>
                   <button className="btn">
+                    <i className="fas fa-eye" />
                     {canCreateOrEdit ? 'Ver / Editar' : 'Ver'}
                   </button>
                 </Link>
@@ -94,6 +97,7 @@ const IndexCourses = () => {
                     className="btn btn-danger"
                     onClick={() => handleDelete(m._id)}
                   >
+                    <i className="fas fa-trash-alt" />
                     Borrar
                   </button>
                 )}

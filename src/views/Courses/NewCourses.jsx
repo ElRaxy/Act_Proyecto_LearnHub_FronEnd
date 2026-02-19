@@ -47,6 +47,7 @@ const NewCourses = () => {
         <h1 className="app-title">Crear Curso</h1>
         <p className="app-subtitle">No tienes permisos para crear cursos.</p>
         <button className="btn btn-ghost" onClick={() => navigate('/courses')}>
+          <i className="fas fa-arrow-left" />
           Volver
         </button>
       </div>
