@@ -15,7 +15,7 @@ export const canDeleteCourses = role => isAdmin(role)
 
 export const canViewUsersList = role => isAuthenticatedRole(role)
 export const canDeleteUsers = role => isAdmin(role)
-export const canEditUser = role => isAuthenticatedRole(role)
+export const canEditUser = role => isAdmin(role) || isProfesor(role)
 
 export const canViewEnrollments = role => isAuthenticatedRole(role)
 export const canManageEnrollments = role => isAdmin(role) || isProfesor(role)
