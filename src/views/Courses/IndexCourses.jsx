@@ -7,7 +7,7 @@ import {
   canReadCourses,
   getRole,
 } from '../../utils/auth'
-import { confirmAction, notifyError } from '../../utils/notify'
+import { confirmAction, notifyError, notifySuccess } from '../../utils/notify'
 
 const IndexCourses = () => {
   const [courses, setCourses] = useState([])
@@ -46,7 +46,8 @@ const IndexCourses = () => {
 
     const res = await sendRequest('DELETE', `/courses/${id}`)
     if (res.success) {
-      getCourses()
+      await notifySuccess('Curso eliminado correctamente')
+      await getCourses()
       return
     }
     await notifyError(

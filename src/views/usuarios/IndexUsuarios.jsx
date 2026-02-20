@@ -7,7 +7,7 @@ import {
   canViewUsersList,
   getRole,
 } from '../../utils/auth'
-import { confirmAction, notifyError } from '../../utils/notify'
+import { confirmAction, notifyError, notifySuccess } from '../../utils/notify'
 
 const Index = () => {
   const [usuarios, setUsuarios] = useState([])
@@ -34,7 +34,8 @@ const Index = () => {
 
     const res = await sendRequest('DELETE', '/users/' + id, {})
     if (res.success) {
-      getUsuarios()
+      await notifySuccess('Usuario eliminado correctamente')
+      await getUsuarios()
       return
     }
     await notifyError(res.data?.message || res.message || 'No se pudo eliminar el usuario')

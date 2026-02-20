@@ -7,7 +7,7 @@ import {
   canViewEnrollments,
   getRole,
 } from '../../utils/auth'
-import { confirmAction, notifyError } from '../../utils/notify'
+import { confirmAction, notifyError, notifySuccess } from '../../utils/notify'
 
 const IndexEnrollments = () => {
   const [enrollments, setEnrollments] = useState([])
@@ -46,7 +46,8 @@ const IndexEnrollments = () => {
 
     const res = await sendRequest('DELETE', `/enrollments/${id}`)
     if (res.success) {
-      getEnrollments()
+      await notifySuccess('Matrícula eliminada correctamente')
+      await getEnrollments()
       return
     }
     await notifyError(
