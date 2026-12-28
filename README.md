@@ -2,7 +2,7 @@
 
 <div align="center">
 
-[![React](https://img.shields.io/badge/React-18-61dafb?style=for-the-badge&logo=react&logoColor=white)](https://react.dev/)
+[![React](https://img.shields.io/badge/React-19-61dafb?style=for-the-badge&logo=react&logoColor=white)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-Frontend-646cff?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Router](https://img.shields.io/badge/React_Router-SPA-CA4245?style=for-the-badge&logo=reactrouter&logoColor=white)](https://reactrouter.com/)
 [![Status](https://img.shields.io/badge/Estado-Act_Proyecto_LearnHub-blue?style=for-the-badge)](#)
@@ -52,7 +52,7 @@ LearnHub es una **SPA (Single Page Application)** construida con React + Vite qu
 
 | Capa              | Tecnología / Librería                    |
 |-------------------|------------------------------------------|
-| Framework         | React 18                                 |
+| Framework         | React 19                                 |
 | Dev server / Build| Vite                                     |
 | Ruteo             | React Router                             |
 | Notificaciones    | SweetAlert2 (envolturas en `utils/notify`) |
@@ -120,7 +120,7 @@ VITE_BASE_URL_BACKEND_CLOUD=https://learn-hub-api.vercel.app/api/v2
 
 ### Backend en la nube (Vercel)
 
-La API de LearnHub está desplegada en Vercel en:
+**La API de demostración ya no funciona** (da error 500 desde, al menos, diciembre de 2026). Para usar la aplicación hace falta un backend propio con la misma API. Estaba en:
 
 ```text
 https://learn-hub-api.vercel.app/api/v2
@@ -151,7 +151,7 @@ cp .env.example .env
 ### 1. Clonar el repositorio
 
 ```bash
-git clone <URL_DEL_REPOSITORIO>
+git clone https://github.com/ElRaxy/Act_Proyecto_LearnHub_FronEnd.git
 cd Act_Proyecto_LearnHub_FronEnd
 ```
 
@@ -273,7 +273,7 @@ En el proveedor de hosting, configura al menos:
 
 ```bash
 VITE_BACKEND_TARGET=cloud
-VITE_BASE_URL_BACKEND_CLOUD=https://learn-hub-api.vercel.app/api/v2
+VITE_BASE_URL_BACKEND_CLOUD=https://<tu-backend>/api/v2
 ```
 
 Opcionalmente, si necesitas usar un backend local en algún entorno:
@@ -357,7 +357,7 @@ El sistema implementa un sistema de **roles y permisos** que controla qué accio
 
 | Categoría | Tecnología |
 |-----------|-----------|
-| Framework | React 18 |
+| Framework | React 19 |
 | Build Tool | Vite |
 | Routing | React Router |
 | Notificaciones | SweetAlert2 |
@@ -405,7 +405,7 @@ src/utils/
 
 Antes de comenzar, asegúrate de tener instalado:
 
-- **Node.js** >= 18 (recomendado 18 o 20)
+- **Node.js** 20.19 o superior, o 22.12 o superior (lo pide Vite 7)
 - **npm** (incluido con Node.js)
 - Acceso a la **API backend** de LearnHub
 
@@ -425,7 +425,7 @@ VITE_BASE_URL_BACKEND_CLOUD=https://learn-hub-api.vercel.app/api/v2
 
 ### Backend disponible
 
-El backend de LearnHub está desplegado en **Vercel** y disponible en:
+El backend de demostración estuvo en **Vercel** y ya no funciona: hace falta uno propio con la misma API. Estaba en:
 
 ```
 https://learn-hub-api.vercel.app/api/v2
@@ -454,7 +454,7 @@ VITE_BACKEND_TARGET=local
 ### Paso 1: Clonar el repositorio
 
 ```bash
-git clone <URL_DEL_REPOSITORIO>
+git clone https://github.com/ElRaxy/Act_Proyecto_LearnHub_FronEnd.git
 cd Act_Proyecto_LearnHub_FronEnd
 ```
 
@@ -516,10 +516,10 @@ El frontend de LearnHub se despliega como **archivos estáticos**. Puedes usar:
 ### Configuración en el hosting
 
 1. **Variables de entorno**: Configura las siguientes variables en el panel de tu proveedor:
-   - `VITE_BACKEND_TARGET=cloud` (para usar el backend en Vercel)
-   - `VITE_BASE_URL_BACKEND_CLOUD=https://learn-hub-api.vercel.app/api/v2`
+   - `VITE_BACKEND_TARGET=cloud` (para usar un backend desplegado)
+   - `VITE_BASE_URL_BACKEND_CLOUD=https://<tu-backend>/api/v2`
    - `VITE_BASE_URL_BACKEND_LOCAL=http://localhost:3010/api/v2` (opcional, solo si necesitas local)
-2. **CORS**: El backend en Vercel ya está configurado para permitir peticiones desde el frontend
+2. **CORS**: Tu backend tiene que permitir peticiones desde el frontend
 3. **HTTPS**: Recomendado para producción (ya incluido en Vercel)
 
 ---
@@ -597,7 +597,7 @@ Al contribuir al proyecto:
 
 ## Licencia
 
-Este proyecto forma parte del sistema LearnHub. Consulta la documentación del proyecto completo para más información sobre licencias y uso.
+Este proyecto forma parte del sistema LearnHub. No tiene licencia publicada.
 
 ---
 
